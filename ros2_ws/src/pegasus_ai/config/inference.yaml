@@ -17,11 +17,11 @@ inference_node:
     classes: ["crack", "corrosion", "paint_damage"]
 
     # ROS2 topics
-    input_image_topic: "/camera/image_raw"
-    output_detections_topic: "/ai/defect_detections"
-    output_defect_array_topic: "/ai/defect_array"
-    output_json_topic: "/ai/defect_json"
-    output_health_topic: "/ai/node_health"
+    input_image_topic: "/pegasus/inspection_camera/color/image_raw"
+    output_detections_topic: "/pegasus/ai/defect_detections"
+    output_defect_array_topic: "/pegasus/ai/defect_array"
+    output_json_topic: "/pegasus/ai/defect_json"
+    output_health_topic: "/pegasus/ai/node_health"
 
     # Processing
     use_cuda_graph: true
@@ -40,5 +40,5 @@ inference_node:
 
     # Debug
     publish_annotated_image: false
-    annotated_image_topic: "/ai/annotated_image"
+    annotated_image_topic: "/pegasus/ai/annotated_image"
     log_level: "INFO"
