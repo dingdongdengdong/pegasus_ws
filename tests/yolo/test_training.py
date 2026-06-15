@@ -4,7 +4,7 @@ from pathlib import Path
 import yaml
 
 
-RUN_DIR = Path("/workspaces/pegasus_ws/runs/yolo_baseline")
+RUN_DIR = Path("/tmp/pegasus-yolo/runs/yolo_baseline")
 DATA_YAML = Path("/workspaces/pegasus_ws/dataset/synthetic_v2/data.yaml")
 
 
