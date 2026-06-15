@@ -441,6 +441,15 @@ class DefectInferenceNode(Node):
             except Exception as exc:
                 self._switch_to_mock_mode(f"TensorRT model load failed: {exc}")
 
+        elif self.model_type == "yolo":
+            try:
+                from ultralytics import YOLO
+                self.get_logger().info(f"Loading YOLO model from {self.model_path}")
+                self.yolo_model = YOLO(self.model_path)
+                self.get_logger().info("YOLO model loaded successfully")
+            except Exception as exc:
+                self._switch_to_mock_mode(f"YOLO model load failed: {exc}")
+
         elif self.model_type == "mock":
             self.get_logger().info("Using mock model for testing")
             self.engine = None
@@ -476,7 +485,19 @@ class DefectInferenceNode(Node):
         try:
             cv_image = self._image_msg_to_numpy(msg)
 
-            if self.model_type != "mock" and self.engine is not None:
+            if self.model_type == "yolo":
+                # YOLO inference
+                results = self.yolo_model(cv_image, verbose=False)
+                detections = []
+                for r in results:
+                    for box in r.boxes:
+                        detections.append({
+                            "class_id": int(box.cls[0]),
+                            "class_name": self.classes[int(box.cls[0])],
+                            "confidence": float(box.conf[0]),
+                            "bbox": box.xyxy[0].tolist(),
+                        })
+            elif self.model_type != "mock" and self.engine is not None:
                 # Preprocess
                 input_tensor = self.preprocessor(cv_image)
 
