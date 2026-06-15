@@ -11,13 +11,13 @@
 [0.677s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
 [1.026s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
 [1.493s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
-[1.519s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[1.519s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6")
 [1.521s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
-[1.554s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[1.554s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5")
 [1.554s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
 [1.554s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
 [1.555s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
-[1.571s] -- Found PythonExtra: .so  
+[1.571s] -- Found PythonExtra: .so
 [1.787s] -- Configuring done
 [1.845s] -- Generating done
 [1.860s] -- Build files have been written to: /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs

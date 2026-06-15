@@ -1,25 +1,25 @@
 {
-	"configurations" : 
+	"configurations" :
 	[
 		{
-			"directories" : 
+			"directories" :
 			[
 				{
 					"build" : ".",
-					"childIndexes" : 
+					"childIndexes" :
 					[
 						1,
 						2
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-5b161f585dc89a7b0d6f.json",
-					"minimumCMakeVersion" : 
+					"minimumCMakeVersion" :
 					{
 						"string" : "3.12"
 					},
 					"projectIndex" : 0,
 					"source" : ".",
-					"targetIndexes" : 
+					"targetIndexes" :
 					[
 						0,
 						1,
@@ -43,14 +43,14 @@
 				{
 					"build" : "pegasus_msgs__py",
 					"jsonFile" : "directory-pegasus_msgs__py-67a6dc29c998533c6549.json",
-					"minimumCMakeVersion" : 
+					"minimumCMakeVersion" :
 					{
 						"string" : "3.12"
 					},
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/pegasus_msgs__py",
-					"targetIndexes" : 
+					"targetIndexes" :
 					[
 						4
 					]
@@ -58,31 +58,31 @@
 				{
 					"build" : "pegasus_msgs__rs",
 					"jsonFile" : "directory-pegasus_msgs__rs-7849185cde0104aa921c.json",
-					"minimumCMakeVersion" : 
+					"minimumCMakeVersion" :
 					{
 						"string" : "3.12"
 					},
 					"parentIndex" : 0,
 					"projectIndex" : 0,
 					"source" : "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/pegasus_msgs__rs",
-					"targetIndexes" : 
+					"targetIndexes" :
 					[
 						16
 					]
 				}
 			],
 			"name" : "",
-			"projects" : 
+			"projects" :
 			[
 				{
-					"directoryIndexes" : 
+					"directoryIndexes" :
 					[
 						0,
 						1,
 						2
 					],
 					"name" : "pegasus_msgs",
-					"targetIndexes" : 
+					"targetIndexes" :
 					[
 						0,
 						1,
@@ -106,7 +106,7 @@
 					]
 				}
 			],
-			"targets" : 
+			"targets" :
 			[
 				{
 					"directoryIndex" : 0,
@@ -245,12 +245,12 @@
 		}
 	],
 	"kind" : "codemodel",
-	"paths" : 
+	"paths" :
 	{
 		"build" : "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs",
 		"source" : "/workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs"
 	},
-	"version" : 
+	"version" :
 	{
 		"major" : 2,
 		"minor" : 3

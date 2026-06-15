@@ -838,5 +838,3 @@ impl rosidl_runtime_rs::Message for NodeHealth {
     }
   }
 }
-
-

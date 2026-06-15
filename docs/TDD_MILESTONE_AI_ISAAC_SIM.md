@@ -281,14 +281,14 @@ def test_inference_pipeline():
     received = []
     sub = node.create_subscription(String, "/ai/defect_json",
                                    lambda msg: received.append(msg.data), 10)
-    
+
     # Publish test image
     test_img = np.random.randint(0, 255, (720, 1280, 3), dtype=np.uint8)
     img_msg = cv2_to_imgmsg(test_img, encoding="bgr8")
     for _ in range(5):
         pub.publish(img_msg)
         rclpy.spin_once(node, timeout_sec=0.5)
-    
+
     assert len(received) >= 1
     result = json.loads(received[0])
     assert "defects" in result
@@ -331,39 +331,39 @@ def test_tensorrt_inference():
 class DefectInferenceNode(Node):
     def __init__(self):
         super().__init__("defect_inference")
-        
+
         # TensorRT engine
         self.engine = TRTEngine("models/best_fp16.trt")
         self.preprocess = YOLOPreprocessor(input_size=(640, 640))
         self.postprocess = YOLOPostprocessor(conf_thresh=0.25, iou_thresh=0.45)
-        
+
         # ROS2 interfaces
         self.sub = self.create_subscription(Image, "/camera/image_raw",
                                             self.image_callback, 10)
         self.pub_detections = self.create_publisher(DefectArray, "/ai/defect_detections", 10)
         self.pub_json = self.create_publisher(String, "/ai/defect_json", 10)
         self.pub_health = self.create_publisher(NodeHealth, "/ai/node_health", 1)
-        
+
         # Metrics
         self.latencies = deque(maxlen=100)
-    
+
     def image_callback(self, msg: Image):
         t0 = time.perf_counter()
-        
+
         # Preprocess
         img = imgmsg_to_cv2(msg, "bgr8")
         tensor = self.preprocess(img)
-        
+
         # Inference
         outputs = self.engine.infer(tensor)
-        
+
         # Postprocess
         detections = self.postprocess(outputs, img.shape[:2])
-        
+
         # Publish
         self.publish_detections(detections, msg.header)
         self.publish_json(detections, msg.header)
-        
+
         # Health
         latency = time.perf_counter() - t0
         self.latencies.append(latency)
@@ -537,7 +537,7 @@ def test_jetson_tensorrt_build():
 
 def test_jetson_fps():
     """Benchmark: ≥30 FPS on Jetson Orin Nano."""
-    fps = benchmark_trt_engine("models/hybrid_fp16.trt", 
+    fps = benchmark_trt_engine("models/hybrid_fp16.trt",
                                input_shape=(1, 3, 640, 640),
                                warmup=50, iterations=500)
     assert fps >= 30
@@ -717,7 +717,7 @@ def test_sim_real_consistency():
     sim_node_hash = hash_file("ros2_ws/src/pegasus_ai/pegasus_ai/inference_node.py")
     real_node_hash = ssh_hash("drone", "/opt/ros/humble/share/pegasus_ai/inference_node.py")
     assert sim_node_hash == real_node_hash
-    
+
     sim_model_hash = hash_file("models/hybrid_fp16.trt")
     real_model_hash = ssh_hash("drone", "/opt/models/hybrid_fp16.trt")
     assert sim_model_hash == real_model_hash
@@ -908,6 +908,6 @@ pytest tests/milestone8 -v
 
 ---
 
-**Last Updated**: 2026-06-15  
-**Version**: 1.0  
+**Last Updated**: 2026-06-15
+**Version**: 1.0
 **Author**: TDD Pipeline for Pegasus AI Drone Inspection

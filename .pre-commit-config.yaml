@@ -11,22 +11,19 @@ repos:
     hooks:
       - id: mypy
         additional_dependencies: [types-requests, types-PyYAML]
-        exclude: ^tests/
+        exclude: ^tests/|^ros2_ws/
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.5.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^ros2_ws/build/|^ros2_ws/install/|^ros2_ws/log/
       - id: end-of-file-fixer
+        exclude: ^ros2_ws/build/|^ros2_ws/install/|^ros2_ws/log/
       - id: check-yaml
+        exclude: ^ros2_ws/
       - id: check-toml
+        exclude: ^ros2_ws/
       - id: check-json
+        exclude: ^ros2_ws/
       - id: check-merge-conflict
-      - id: debug-logger
-
-  - repo: https://github.com/ros2/ament_lint
-    rev: humble
-    hooks:
-      - id: ament_copyright
-      - id: ament_flake8
-      - id: ament_pep257

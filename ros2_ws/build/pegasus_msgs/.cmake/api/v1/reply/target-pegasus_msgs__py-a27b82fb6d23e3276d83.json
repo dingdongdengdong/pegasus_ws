@@ -1,16 +1,16 @@
 {
 	"backtrace" : 1,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_custom_target"
 		],
-		"files" : 
+		"files" :
 		[
 			"/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/pegasus_msgs__py/CMakeLists.txt"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 0
@@ -23,7 +23,7 @@
 			}
 		]
 	},
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"id" : "pegasus_msgs::@6890427a1f51a3e7e1df"
@@ -31,30 +31,30 @@
 	],
 	"id" : "pegasus_msgs__py::@70f611d224b50e3bb896",
 	"name" : "pegasus_msgs__py",
-	"paths" : 
+	"paths" :
 	{
 		"build" : "pegasus_msgs__py",
 		"source" : "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/pegasus_msgs__py"
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0
 			]
 		},
 		{
 			"name" : "CMake Rules",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				1,
 				2
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 1,

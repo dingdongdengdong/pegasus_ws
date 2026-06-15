@@ -7,4 +7,3 @@ Traceback (most recent call last):
   File "/usr/lib/python3/dist-packages/colcon_devtools/verb/version_check.py", line 70, in main
     print(
 BrokenPipeError: [Errno 32] Broken pipe
-

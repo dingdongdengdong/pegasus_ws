@@ -6,22 +6,20 @@ Run with: pytest tests/contracts/ -v
 """
 
 import json
-import pytest
 from pathlib import Path
 
+import pytest
 
 # =============================================================================
 # MILESTONE 0: Foundation & Test Harness
 # =============================================================================
+
 
 class TestEnvironmentContracts:
     """Basic environment contracts that must pass before any milestone."""
 
     def test_python_imports(self):
         """Core dependencies must be importable."""
-        import cv2
-        import numpy as np
-        import rclpy
         # cv_bridge is ROS2 system package - test separately if available
         try:
             from cv_bridge import CvBridge
@@ -80,6 +78,7 @@ class TestEnvironmentContracts:
         """Isaac Sim bridge script must be syntactically valid Python."""
         script = Path(__file__).parent.parent.parent / "scripts" / "isaac_sim_ros2_bridge_test.py"
         import ast
+
         with open(script) as f:
             ast.parse(f.read())
 
@@ -92,6 +91,7 @@ class TestEnvironmentContracts:
 # =============================================================================
 # MILESTONE 1: Synthetic Data Generation Contracts
 # =============================================================================
+
 
 class TestMilestone1DataGeneration:
     """Contracts for synthetic dataset generation from Isaac Sim."""
@@ -145,7 +145,7 @@ class TestMilestone1DataGeneration:
             content = label_file.read_text().strip()
             if not content:
                 continue
-            for line in content.split('\n'):
+            for line in content.split("\n"):
                 parts = line.split()
                 assert len(parts) == 5, f"Invalid label format in {label_file}: {line}"
                 class_id = int(parts[0])
@@ -188,6 +188,7 @@ class TestMilestone1DataGeneration:
 # MILESTONE 2: Baseline Model Training Contracts
 # =============================================================================
 
+
 class TestMilestone2Training:
     """Contracts for YOLO baseline training on synthetic data."""
 
@@ -207,29 +208,32 @@ class TestMilestone2Training:
         """mAP@0.5 must be ≥ 0.70 on synthetic validation set."""
         results = self.RUNS_DIR / "results.csv"
         import pandas as pd
+
         df = pd.read_csv(results)
         # Last epoch metrics
-        map50 = df.iloc[-1]['metrics/mAP50(B)']
+        map50 = df.iloc[-1]["metrics/mAP50(B)"]
         assert map50 >= 0.70, f"mAP@0.5 = {map50:.3f}, need ≥ 0.70"
 
     def test_map50_95_threshold(self):
         """mAP@0.5:0.95 must be ≥ 0.40."""
         results = self.RUNS_DIR / "results.csv"
         import pandas as pd
+
         df = pd.read_csv(results)
-        map50_95 = df.iloc[-1]['metrics/mAP50-95(B)']
+        map50_95 = df.iloc[-1]["metrics/mAP50-95(B)"]
         assert map50_95 >= 0.40, f"mAP@0.5:0.95 = {map50_95:.3f}, need ≥ 0.40"
 
     def test_class_wise_performance(self):
         """Both classes must have decent AP."""
         results = self.RUNS_DIR / "results.csv"
         import pandas as pd
+
         df = pd.read_csv(results)
         # Check per-class metrics exist
-        assert 'metrics/AP50(crack)' in df.columns
-        assert 'metrics/AP50(corrosion)' in df.columns
-        ap_crack = df.iloc[-1]['metrics/AP50(crack)']
-        ap_corrosion = df.iloc[-1]['metrics/AP50(corrosion)']
+        assert "metrics/AP50(crack)" in df.columns
+        assert "metrics/AP50(corrosion)" in df.columns
+        ap_crack = df.iloc[-1]["metrics/AP50(crack)"]
+        ap_corrosion = df.iloc[-1]["metrics/AP50(corrosion)"]
         assert ap_crack >= 0.65, f"Crack AP50 = {ap_crack:.3f}"
         assert ap_corrosion >= 0.65, f"Corrosion AP50 = {ap_corrosion:.3f}"
 
@@ -239,8 +243,9 @@ class TestMilestone2Training:
 
     def test_onnx_model_loadable(self):
         """ONNX model must load and run inference."""
-        import onnxruntime as ort
         import numpy as np
+        import onnxruntime as ort
+
         session = ort.InferenceSession(str(self.RUNS_DIR / "weights" / "best.onnx"))
         dummy = np.random.randn(1, 3, 640, 640).astype(np.float32)
         outputs = session.run(None, {"images": dummy})
@@ -248,9 +253,10 @@ class TestMilestone2Training:
 
     def test_inference_speed_cpu(self):
         """CPU inference must be < 100ms (CI gate)."""
-        import onnxruntime as ort
-        import numpy as np
         import time
+
+        import numpy as np
+        import onnxruntime as ort
 
         session = ort.InferenceSession(str(self.RUNS_DIR / "weights" / "best.onnx"))
         dummy = np.random.randn(1, 3, 640, 640).astype(np.float32)
@@ -272,6 +278,7 @@ class TestMilestone2Training:
 # =============================================================================
 # MILESTONE 3: ROS2 Integration Contracts
 # =============================================================================
+
 
 class TestMilestone3ROS2Integration:
     """Contracts for ROS2 inference node."""
@@ -319,6 +326,7 @@ class TestMilestone3ROS2Integration:
 # MILESTONE 4: Domain Randomization Hardening Contracts
 # =============================================================================
 
+
 class TestMilestone4Hardening:
     """Contracts for expanded domain randomization."""
 
@@ -355,6 +363,7 @@ class TestMilestone4Hardening:
 # MILESTONE 5: Real Data + Hybrid Training Contracts
 # =============================================================================
 
+
 class TestMilestone5HybridTraining:
     """Contracts for real data collection and hybrid training."""
 
@@ -368,8 +377,9 @@ class TestMilestone5HybridTraining:
 
     def test_real_dataset_size(self):
         """Must collect at least 500 real images."""
-        count = len(list(self.REAL_ROOT.glob("images/*.jpg"))) + \
-                len(list(self.REAL_ROOT.glob("images/*.png")))
+        count = len(list(self.REAL_ROOT.glob("images/*.jpg"))) + len(
+            list(self.REAL_ROOT.glob("images/*.png"))
+        )
         assert count >= 500, f"Only {count} real images, need ≥500"
 
     def test_real_label_quality(self):
@@ -392,6 +402,7 @@ class TestMilestone5HybridTraining:
 # MILESTONE 6: Jetson Orin Nano Super Deployment Contracts
 # =============================================================================
 
+
 class TestMilestone6JetsonDeploy:
     """Contracts for Jetson Orin Nano Super deployment."""
 
@@ -402,8 +413,8 @@ class TestMilestone6JetsonDeploy:
         """Skip if not on Jetson."""
         # Check for Jetson
         try:
-            with open('/proc/device-tree/model') as f:
-                if 'orin' not in f.read().lower():
+            with open("/proc/device-tree/model") as f:
+                if "orin" not in f.read().lower():
                     pytest.skip("Not running on Jetson Orin")
         except:
             pytest.skip("Not running on Jetson")
@@ -433,6 +444,7 @@ class TestMilestone6JetsonDeploy:
 # MILESTONE 7: Real Drone Integration Contracts
 # =============================================================================
 
+
 class TestMilestone7DroneIntegration:
     """Contracts for real drone hardware integration."""
 
@@ -461,9 +473,7 @@ class TestMilestone7DroneIntegration:
         safety_doc = Path(__file__).parent.parent.parent / "docs" / "SAFETY_INJECTION_ORDER.md"
         assert safety_doc.exists(), "Safety injection order doc missing"
         content = safety_doc.read_text()
-        required_steps = [
-            "Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6", "Step 7"
-        ]
+        required_steps = ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6", "Step 7"]
         for step in required_steps:
             assert step in content, f"Missing {step} in safety doc"
 
@@ -471,6 +481,7 @@ class TestMilestone7DroneIntegration:
 # =============================================================================
 # MILESTONE 8: Final Demo Contracts
 # =============================================================================
+
 
 class TestMilestone8FinalDemo:
     """Contracts for final dual demonstration."""
@@ -496,5 +507,5 @@ class TestMilestone8FinalDemo:
         pass
 
 
-if __name__ == '__main__':
-    pytest.main([__file__, '-v'])
+if __name__ == "__main__":
+    pytest.main([__file__, "-v"])

@@ -4,7 +4,7 @@ For your project, don’t think of “training the drone” as one model. You ar
 2. **Localization / navigation stack**: VSLAM, optical flow, PX4 position control.
 3. **Mission logic**: waypoint inspection, zone split, result reporting.
 
-Your project already has the right team split: Isaac Sim + ROS2 mission logic, AI inference, PX4 hardware, and dashboard are separated clearly in your plan. 
+Your project already has the right team split: Isaac Sim + ROS2 mission logic, AI inference, PX4 hardware, and dashboard are separated clearly in your plan.
 
 ---
 

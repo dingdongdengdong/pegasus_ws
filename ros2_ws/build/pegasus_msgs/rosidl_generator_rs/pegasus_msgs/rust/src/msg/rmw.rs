@@ -718,5 +718,3 @@ impl rosidl_runtime_rs::RmwMessage for NodeHealth where Self: Sized {
     unsafe { rosidl_typesupport_c__get_message_type_support_handle__pegasus_msgs__msg__NodeHealth() }
   }
 }
-
-

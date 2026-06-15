@@ -19,6 +19,7 @@ inference_node:
     # ROS2 topics
     input_image_topic: "/camera/image_raw"
     output_detections_topic: "/ai/defect_detections"
+    output_defect_array_topic: "/ai/defect_array"
     output_json_topic: "/ai/defect_json"
     output_health_topic: "/ai/node_health"
 

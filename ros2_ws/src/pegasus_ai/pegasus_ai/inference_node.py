@@ -4,31 +4,27 @@ TensorRT-accelerated YOLO defect detection for crane inspection drones.
 Designed for Jetson Orin Nano Super with ROS2 Humble.
 """
 
+import json
 import os
 import time
-import json
-import threading
 from collections import deque
-from typing import Optional, List, Tuple
+from typing import Optional
 
 import cv2
 import numpy as np
 import rclpy
-from rclpy.node import Node
-from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy
-from rclpy.parameter import Parameter
-from sensor_msgs.msg import Image, CompressedImage
-from std_msgs.msg import String
 from cv_bridge import CvBridge
-from builtin_interfaces.msg import Time
-
-from pegasus_msgs.msg import DefectDetection, DefectArray, NodeHealth
+from pegasus_msgs.msg import DefectArray, DefectDetection, NodeHealth
+from rclpy.node import Node
+from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
+from sensor_msgs.msg import Image
+from std_msgs.msg import String
 
 
 class YOLOPreprocessor:
     """YOLOv8/v11 preprocessing: letterbox resize, normalize, CHW format."""
 
-    def __init__(self, input_size: Tuple[int, int] = (640, 640)):
+    def __init__(self, input_size: tuple[int, int] = (640, 640)):
         self.input_width, self.input_height = input_size
 
     def __call__(self, image: np.ndarray) -> np.ndarray:
@@ -43,7 +39,7 @@ class YOLOPreprocessor:
         # Pad to input size
         padded = np.full((self.input_height, self.input_width, 3), 114, dtype=np.uint8)
         pad_x, pad_y = (self.input_width - new_w) // 2, (self.input_height - new_h) // 2
-        padded[pad_y:pad_y + new_h, pad_x:pad_x + new_w] = resized
+        padded[pad_y : pad_y + new_h, pad_x : pad_x + new_w] = resized
 
         # BGR to RGB, normalize, HWC to CHW
         tensor = padded[:, :, ::-1].transpose(2, 0, 1).astype(np.float32) / 255.0
@@ -66,7 +62,7 @@ class YOLOPostprocessor:
         conf_threshold: float = 0.25,
         iou_threshold: float = 0.45,
         max_detections: int = 100,
-        class_names: Optional[List[str]] = None,
+        class_names: Optional[list[str]] = None,
     ):
         self.conf_threshold = conf_threshold
         self.iou_threshold = iou_threshold
@@ -77,7 +73,7 @@ class YOLOPostprocessor:
         self,
         outputs: np.ndarray,
         preprocessor: YOLOPreprocessor,
-    ) -> List[dict]:
+    ) -> list[dict]:
         """
         Process model outputs to detection list.
 
@@ -119,13 +115,17 @@ class YOLOPostprocessor:
             class_scores = class_scores[mask]
 
             keep = self._nms(class_boxes, class_scores)
-            for idx in keep[:self.max_detections]:
-                detections.append({
-                    'class_id': int(class_id),
-                    'confidence': float(class_scores[idx]),
-                    'bbox': class_boxes[idx].tolist(),  # [x1, y1, x2, y2]
-                    'class_name': self.class_names[class_id] if class_id < len(self.class_names) else f"class_{class_id}",
-                })
+            for idx in keep[: self.max_detections]:
+                detections.append(
+                    {
+                        "class_id": int(class_id),
+                        "confidence": float(class_scores[idx]),
+                        "bbox": class_boxes[idx].tolist(),  # [x1, y1, x2, y2]
+                        "class_name": self.class_names[class_id]
+                        if class_id < len(self.class_names)
+                        else f"class_{class_id}",
+                    }
+                )
 
         return detections
 
@@ -212,14 +212,14 @@ class TRTEngine:
     def _load_engine(self):
         """Load TensorRT engine and allocate buffers."""
         try:
-            import tensorrt as trt
-            import pycuda.driver as cuda
             import pycuda.autoinit  # noqa: F401
+            import pycuda.driver as cuda
+            import tensorrt as trt
 
             self.logger = trt.Logger(trt.Logger.WARNING)
             self.runtime = trt.Runtime(self.logger)
 
-            with open(self.engine_path, 'rb') as f:
+            with open(self.engine_path, "rb") as f:
                 self.engine = self.runtime.deserialize_cuda_engine(f.read())
 
             self.context = self.engine.create_execution_context()
@@ -232,24 +232,31 @@ class TRTEngine:
                 size = trt.volume(shape)
 
                 if self.engine.binding_is_input(binding):
-                    self.inputs.append({
-                        'name': binding,
-                        'shape': shape,
-                        'dtype': dtype,
-                        'host': np.empty(size, dtype=dtype),
-                        'device': cuda.mem_alloc(size * np.dtype(dtype).itemsize),
-                    })
+                    self.inputs.append(
+                        {
+                            "name": binding,
+                            "shape": shape,
+                            "dtype": dtype,
+                            "host": np.empty(size, dtype=dtype),
+                            "device": cuda.mem_alloc(size * np.dtype(dtype).itemsize),
+                        }
+                    )
                 else:
-                    self.outputs.append({
-                        'name': binding,
-                        'shape': shape,
-                        'dtype': dtype,
-                        'host': np.empty(size, dtype=dtype),
-                        'device': cuda.mem_alloc(size * np.dtype(dtype).itemsize),
-                    })
+                    self.outputs.append(
+                        {
+                            "name": binding,
+                            "shape": shape,
+                            "dtype": dtype,
+                            "host": np.empty(size, dtype=dtype),
+                            "device": cuda.mem_alloc(size * np.dtype(dtype).itemsize),
+                        }
+                    )
 
-                self.bindings.append(int(self.inputs[-1]['device']) if self.engine.binding_is_input(binding)
-                                   else int(self.outputs[-1]['device']))
+                self.bindings.append(
+                    int(self.inputs[-1]["device"])
+                    if self.engine.binding_is_input(binding)
+                    else int(self.outputs[-1]["device"])
+                )
 
             self.get_logger().info(f"Loaded TensorRT engine: {self.engine_path}")
 
@@ -260,7 +267,8 @@ class TRTEngine:
     def get_logger(self):
         """Lazy logger for use before Node init."""
         import logging
-        return logging.getLogger('TRTEngine')
+
+        return logging.getLogger("TRTEngine")
 
     def infer(self, input_tensor: np.ndarray) -> np.ndarray:
         """Run inference on input tensor."""
@@ -270,20 +278,20 @@ class TRTEngine:
         import pycuda.driver as cuda
 
         # Copy input to device
-        np.copyto(self.inputs[0]['host'], input_tensor.ravel())
-        cuda.memcpy_htod_async(self.inputs[0]['device'], self.inputs[0]['host'], self.stream)
+        np.copyto(self.inputs[0]["host"], input_tensor.ravel())
+        cuda.memcpy_htod_async(self.inputs[0]["device"], self.inputs[0]["host"], self.stream)
 
         # Execute
         self.context.execute_async_v2(bindings=self.bindings, stream_handle=self.stream.handle)
 
         # Copy output back
         for out in self.outputs:
-            cuda.memcpy_dtoh_async(out['host'], out['device'], self.stream)
+            cuda.memcpy_dtoh_async(out["host"], out["device"], self.stream)
 
         self.stream.synchronize()
 
         # Return first output reshaped
-        output = self.outputs[0]['host'].reshape(self.outputs[0]['shape'])
+        output = self.outputs[0]["host"].reshape(self.outputs[0]["shape"])
         return output
 
 
@@ -291,32 +299,33 @@ class DefectInferenceNode(Node):
     """ROS2 node for AI defect detection inference."""
 
     def __init__(self):
-        super().__init__('defect_inference')
+        super().__init__("defect_inference")
 
         # Declare parameters
-        self.declare_parameter('model_path', '/opt/models/hybrid_fp16.trt')
-        self.declare_parameter('model_type', 'tensorrt')
-        self.declare_parameter('precision', 'fp16')
-        self.declare_parameter('input_width', 640)
-        self.declare_parameter('input_height', 640)
-        self.declare_parameter('conf_threshold', 0.25)
-        self.declare_parameter('iou_threshold', 0.45)
-        self.declare_parameter('max_detections', 100)
-        self.declare_parameter('classes', ['crack', 'corrosion', 'paint_damage'])
-        self.declare_parameter('input_image_topic', '/camera/image_raw')
-        self.declare_parameter('output_detections_topic', '/ai/defect_detections')
-        self.declare_parameter('output_json_topic', '/ai/defect_json')
-        self.declare_parameter('output_health_topic', '/ai/node_health')
-        self.declare_parameter('use_cuda_graph', True)
-        self.declare_parameter('batch_size', 1)
-        self.declare_parameter('warmup_iterations', 10)
-        self.declare_parameter('max_publish_rate', 30.0)
-        self.declare_parameter('skip_frames', 0)
-        self.declare_parameter('enable_zone_mapping', False)
-        self.declare_parameter('zone_config_path', '')
-        self.declare_parameter('publish_annotated_image', False)
-        self.declare_parameter('annotated_image_topic', '/ai/annotated_image')
-        self.declare_parameter('log_level', 'INFO')
+        self.declare_parameter("model_path", "/opt/models/hybrid_fp16.trt")
+        self.declare_parameter("model_type", "tensorrt")
+        self.declare_parameter("precision", "fp16")
+        self.declare_parameter("input_width", 640)
+        self.declare_parameter("input_height", 640)
+        self.declare_parameter("conf_threshold", 0.25)
+        self.declare_parameter("iou_threshold", 0.45)
+        self.declare_parameter("max_detections", 100)
+        self.declare_parameter("classes", ["crack", "corrosion", "paint_damage"])
+        self.declare_parameter("input_image_topic", "/camera/image_raw")
+        self.declare_parameter("output_detections_topic", "/ai/defect_detections")
+        self.declare_parameter("output_defect_array_topic", "/ai/defect_array")
+        self.declare_parameter("output_json_topic", "/ai/defect_json")
+        self.declare_parameter("output_health_topic", "/ai/node_health")
+        self.declare_parameter("use_cuda_graph", True)
+        self.declare_parameter("batch_size", 1)
+        self.declare_parameter("warmup_iterations", 10)
+        self.declare_parameter("max_publish_rate", 30.0)
+        self.declare_parameter("skip_frames", 0)
+        self.declare_parameter("enable_zone_mapping", False)
+        self.declare_parameter("zone_config_path", "")
+        self.declare_parameter("publish_annotated_image", False)
+        self.declare_parameter("annotated_image_topic", "/ai/annotated_image")
+        self.declare_parameter("log_level", "INFO")
 
         # Get parameters
         self._load_parameters()
@@ -350,20 +359,13 @@ class DefectInferenceNode(Node):
         )
 
         # Publishers
-        self.detections_pub = self.create_publisher(
-            DefectArray, self.output_detections_topic, 10
-        )
-        self.json_pub = self.create_publisher(
-            String, self.output_json_topic, 10
-        )
-        self.health_pub = self.create_publisher(
-            NodeHealth, self.output_health_topic, 1
-        )
+        self.detections_pub = self.create_publisher(DefectArray, self.output_detections_topic, 10)
+        self.defect_array_pub = self.create_publisher(DefectArray, self.output_defect_array_topic, 10)
+        self.json_pub = self.create_publisher(String, self.output_json_topic, 10)
+        self.health_pub = self.create_publisher(NodeHealth, self.output_health_topic, 1)
 
         if self.publish_annotated_image:
-            self.annotated_pub = self.create_publisher(
-                Image, self.annotated_image_topic, 10
-            )
+            self.annotated_pub = self.create_publisher(Image, self.annotated_image_topic, 10)
 
         # Metrics
         self.latencies = deque(maxlen=100)
@@ -377,7 +379,7 @@ class DefectInferenceNode(Node):
         # Frame skipping
         self.frame_skip_counter = 0
 
-        self.get_logger().info(f"DefectInferenceNode started")
+        self.get_logger().info("DefectInferenceNode started")
         self.get_logger().info(f"  Model: {self.model_path}")
         self.get_logger().info(f"  Input: {self.input_width}x{self.input_height}")
         self.get_logger().info(f"  Classes: {self.classes}")
@@ -387,34 +389,35 @@ class DefectInferenceNode(Node):
 
     def _load_parameters(self):
         """Load all parameters from ROS2 parameter server."""
-        self.model_path = self.get_parameter('model_path').value
-        self.model_type = self.get_parameter('model_type').value
-        self.precision = self.get_parameter('precision').value
-        self.input_width = self.get_parameter('input_width').value
-        self.input_height = self.get_parameter('input_height').value
-        self.conf_threshold = self.get_parameter('conf_threshold').value
-        self.iou_threshold = self.get_parameter('iou_threshold').value
-        self.max_detections = self.get_parameter('max_detections').value
-        self.classes = self.get_parameter('classes').value
-        self.input_image_topic = self.get_parameter('input_image_topic').value
-        self.output_detections_topic = self.get_parameter('output_detections_topic').value
-        self.output_json_topic = self.get_parameter('output_json_topic').value
-        self.output_health_topic = self.get_parameter('output_health_topic').value
-        self.use_cuda_graph = self.get_parameter('use_cuda_graph').value
-        self.batch_size = self.get_parameter('batch_size').value
-        self.warmup_iterations = self.get_parameter('warmup_iterations').value
-        self.max_publish_rate = self.get_parameter('max_publish_rate').value
-        self.skip_frames = self.get_parameter('skip_frames').value
-        self.enable_zone_mapping = self.get_parameter('enable_zone_mapping').value
-        self.zone_config_path = self.get_parameter('zone_config_path').value
-        self.publish_annotated_image = self.get_parameter('publish_annotated_image').value
-        self.annotated_image_topic = self.get_parameter('annotated_image_topic').value
-        log_level = self.get_parameter('log_level').value
+        self.model_path = self.get_parameter("model_path").value
+        self.model_type = self.get_parameter("model_type").value
+        self.precision = self.get_parameter("precision").value
+        self.input_width = self.get_parameter("input_width").value
+        self.input_height = self.get_parameter("input_height").value
+        self.conf_threshold = self.get_parameter("conf_threshold").value
+        self.iou_threshold = self.get_parameter("iou_threshold").value
+        self.max_detections = self.get_parameter("max_detections").value
+        self.classes = self.get_parameter("classes").value
+        self.input_image_topic = self.get_parameter("input_image_topic").value
+        self.output_detections_topic = self.get_parameter("output_detections_topic").value
+        self.output_defect_array_topic = self.get_parameter("output_defect_array_topic").value
+        self.output_json_topic = self.get_parameter("output_json_topic").value
+        self.output_health_topic = self.get_parameter("output_health_topic").value
+        self.use_cuda_graph = self.get_parameter("use_cuda_graph").value
+        self.batch_size = self.get_parameter("batch_size").value
+        self.warmup_iterations = self.get_parameter("warmup_iterations").value
+        self.max_publish_rate = self.get_parameter("max_publish_rate").value
+        self.skip_frames = self.get_parameter("skip_frames").value
+        self.enable_zone_mapping = self.get_parameter("enable_zone_mapping").value
+        self.zone_config_path = self.get_parameter("zone_config_path").value
+        self.publish_annotated_image = self.get_parameter("publish_annotated_image").value
+        self.annotated_image_topic = self.get_parameter("annotated_image_topic").value
+        log_level = self.get_parameter("log_level").value
         self.get_logger().set_level(getattr(rclpy.logging.LoggingSeverity, log_level))
 
     def _load_model(self):
         """Load TensorRT engine."""
-        if self.model_type == 'tensorrt':
+        if self.model_type == "tensorrt":
             if not os.path.exists(self.model_path):
                 self.get_logger().error(f"Model not found: {self.model_path}")
                 raise FileNotFoundError(f"TensorRT engine not found: {self.model_path}")
@@ -423,10 +426,17 @@ class DefectInferenceNode(Node):
 
             # Warmup
             self.get_logger().info(f"Warming up model ({self.warmup_iterations} iterations)...")
-            dummy_input = np.random.randn(1, 3, self.input_height, self.input_width).astype(np.float32)
+            dummy_input = np.random.randn(1, 3, self.input_height, self.input_width).astype(
+                np.float32
+            )
             for _ in range(self.warmup_iterations):
                 _ = self.engine.infer(dummy_input)
             self.get_logger().info("Model warmup complete")
+
+        elif self.model_type == "mock":
+            # Mock engine for testing - returns fake detections
+            self.get_logger().info("Using mock model for testing")
+            self.engine = None
 
         else:
             raise NotImplementedError(f"Model type {self.model_type} not implemented")
@@ -451,16 +461,37 @@ class DefectInferenceNode(Node):
 
         try:
             # Convert ROS image to OpenCV
-            cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+            cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding="bgr8")
 
-            # Preprocess
-            input_tensor = self.preprocessor(cv_image)
+            if self.engine is not None:
+                # Preprocess
+                input_tensor = self.preprocessor(cv_image)
 
-            # Inference
-            outputs = self.engine.infer(input_tensor)
+                # Inference
+                outputs = self.engine.infer(input_tensor)
 
-            # Postprocess
-            detections = self.postprocessor(outputs, self.preprocessor)
+                # Postprocess
+                detections = self.postprocessor(outputs, self.preprocessor)
+            else:
+                # Mock mode: generate fake detections for testing
+                h, w = cv_image.shape[:2]
+                detections = [
+                    {
+                        "class_id": 0,
+                        "confidence": 0.85,
+                        "bbox": [100.0, 100.0, 200.0, 150.0],
+                        "class_name": "crack",
+                    },
+                    {
+                        "class_id": 1,
+                        "confidence": 0.72,
+                        "bbox": [300.0, 250.0, 400.0, 350.0],
+                        "class_name": "corrosion",
+                    },
+                ]
+                # Simulate inference delay
+                import time as _time
+                _time.sleep(0.01)
 
             # Publish results
             self.publish_detections(detections, msg.header, cv_image.shape[:2])
@@ -485,30 +516,30 @@ class DefectInferenceNode(Node):
             self.last_error_time = time.time()
             self.get_logger().error(f"Inference error: {e}")
 
-    def publish_detections(self, detections: List[dict], header, img_shape: Tuple[int, int]):
+    def publish_detections(self, detections: list[dict], header, img_shape: tuple[int, int]):
         """Publish DefectArray message."""
         h, w = img_shape
 
         defect_array = DefectArray()
         defect_array.header = header
-        defect_array.drone_id = self.get_namespace().strip('/') or 'drone_01'
-        defect_array.zone_id = 'unknown'  # TODO: integrate with zone mapping
+        defect_array.drone_id = self.get_namespace().strip("/") or "drone_01"
+        defect_array.zone_id = "unknown"  # TODO: integrate with zone mapping
 
-        risk_map = {'low': 0, 'medium': 1, 'high': 2, 'critical': 3}
+        risk_map = {"low": 0, "medium": 1, "high": 2, "critical": 3}
         risk_rev = {v: k for k, v in risk_map.items()}
 
         max_risk_id = 0
-        counts = {'crack': 0, 'corrosion': 0, 'paint_damage': 0}
+        counts = {"crack": 0, "corrosion": 0, "paint_damage": 0}
 
         for det in detections:
             detection = DefectDetection()
             detection.header = header
-            detection.type = det['class_name']
-            detection.class_id = det['class_id']
-            detection.confidence = det['confidence']
+            detection.type = det["class_name"]
+            detection.class_id = det["class_id"]
+            detection.confidence = det["confidence"]
 
             # BBox in pixels (x1, y1, x2, y2)
-            x1, y1, x2, y2 = det['bbox']
+            x1, y1, x2, y2 = det["bbox"]
             detection.bbox_x = float(x1)
             detection.bbox_y = float(y1)
             detection.bbox_width = float(x2 - x1)
@@ -521,59 +552,62 @@ class DefectInferenceNode(Node):
             detection.bbox_height_norm = float((y2 - y1) / h)
 
             # Risk assessment based on confidence and class
-            risk = self._assess_risk(det['class_name'], det['confidence'])
+            risk = self._assess_risk(det["class_name"], det["confidence"])
             detection.risk_level = risk
             detection.risk_id = risk_map.get(risk, 0)
             max_risk_id = max(max_risk_id, detection.risk_id)
 
-            counts[det['class_name']] = counts.get(det['class_name'], 0) + 1
+            counts[det["class_name"]] = counts.get(det["class_name"], 0) + 1
 
             defect_array.detections.append(detection)
 
         defect_array.total_count = len(detections)
-        defect_array.crack_count = counts.get('crack', 0)
-        defect_array.corrosion_count = counts.get('corrosion', 0)
-        defect_array.paint_damage_count = counts.get('paint_damage', 0)
-        defect_array.max_risk_level = risk_rev.get(max_risk_id, 'low')
+        defect_array.crack_count = counts.get("crack", 0)
+        defect_array.corrosion_count = counts.get("corrosion", 0)
+        defect_array.paint_damage_count = counts.get("paint_damage", 0)
+        defect_array.max_risk_level = risk_rev.get(max_risk_id, "low")
         defect_array.max_risk_id = max_risk_id
         defect_array.inference_latency = self.latencies[-1] / 1000.0 if self.latencies else 0.0
         defect_array.total_latency = 0.0  # Will be updated by downstream
 
         self.detections_pub.publish(defect_array)
+        self.defect_array_pub.publish(defect_array)
 
     def _assess_risk(self, class_name: str, confidence: float) -> str:
         """Assess risk level based on defect type and confidence."""
-        if class_name == 'crack':
+        if class_name == "crack":
             if confidence > 0.8:
-                return 'high'
+                return "high"
             elif confidence > 0.5:
-                return 'medium'
-            return 'low'
-        elif class_name == 'corrosion':
+                return "medium"
+            return "low"
+        elif class_name == "corrosion":
             if confidence > 0.7:
-                return 'medium'
-            return 'low'
+                return "medium"
+            return "low"
         else:  # paint_damage
-            return 'low'
+            return "low"
 
-    def publish_json(self, detections: List[dict], header):
+    def publish_json(self, detections: list[dict], header):
         """Publish JSON string for backend/dashboard."""
         json_data = {
-            'drone_id': self.get_namespace().strip('/') or 'drone_01',
-            'timestamp': self._header_to_iso(header),
-            'zone_id': 'unknown',
-            'position': {'x': 0.0, 'y': 0.0, 'z': 0.0},  # TODO: from MAVROS
-            'defects': [],
+            "drone_id": self.get_namespace().strip("/") or "drone_01",
+            "timestamp": self._header_to_iso(header),
+            "zone_id": "unknown",
+            "position": {"x": 0.0, "y": 0.0, "z": 0.0},  # TODO: from MAVROS
+            "defects": [],
         }
 
         for det in detections:
-            x1, y1, x2, y2 = det['bbox']
-            json_data['defects'].append({
-                'type': det['class_name'],
-                'confidence': round(det['confidence'], 3),
-                'bbox': [round(x1), round(y1), round(x2 - x1), round(y2 - y1)],
-                'risk': self._assess_risk(det['class_name'], det['confidence']),
-            })
+            x1, y1, x2, y2 = det["bbox"]
+            json_data["defects"].append(
+                {
+                    "type": det["class_name"],
+                    "confidence": round(det["confidence"], 3),
+                    "bbox": [round(x1), round(y1), round(x2 - x1), round(y2 - y1)],
+                    "risk": self._assess_risk(det["class_name"], det["confidence"]),
+                }
+            )
 
         msg = String()
         msg.data = json.dumps(json_data)
@@ -584,32 +618,32 @@ class DefectInferenceNode(Node):
         sec = header.stamp.sec
         nanosec = header.stamp.nanosec
         from datetime import datetime, timezone
+
         dt = datetime.fromtimestamp(sec + nanosec * 1e-9, tz=timezone.utc)
         return dt.isoformat()
 
-    def publish_annotated(self, detections: List[dict], header, image: np.ndarray):
+    def publish_annotated(self, detections: list[dict], header, image: np.ndarray):
         """Publish annotated image with bounding boxes."""
         annotated = image.copy()
 
         colors = {
-            'crack': (0, 0, 255),       # Red
-            'corrosion': (0, 165, 255), # Orange
-            'paint_damage': (0, 255, 255), # Yellow
+            "crack": (0, 0, 255),  # Red
+            "corrosion": (0, 165, 255),  # Orange
+            "paint_damage": (0, 255, 255),  # Yellow
         }
 
         for det in detections:
-            x1, y1, x2, y2 = map(int, det['bbox'])
-            color = colors.get(det['class_name'], (255, 255, 255))
+            x1, y1, x2, y2 = map(int, det["bbox"])
+            color = colors.get(det["class_name"], (255, 255, 255))
 
             cv2.rectangle(annotated, (x1, y1), (x2, y2), color, 2)
 
             label = f"{det['class_name']} {det['confidence']:.2f}"
             (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
             cv2.rectangle(annotated, (x1, y1 - th - 4), (x1 + tw, y1), color, -1)
-            cv2.putText(annotated, label, (x1, y1 - 2),
-                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1)
+            cv2.putText(annotated, label, (x1, y1 - 2), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1)
 
-        annotated_msg = self.bridge.cv2_to_imgmsg(annotated, encoding='bgr8')
+        annotated_msg = self.bridge.cv2_to_imgmsg(annotated, encoding="bgr8")
         annotated_msg.header = header
         self.annotated_pub.publish(annotated_msg)
 
@@ -617,8 +651,8 @@ class DefectInferenceNode(Node):
         """Publish node health metrics."""
         health = NodeHealth()
         health.stamp = self.get_clock().now().to_msg()
-        health.node_name = 'defect_inference'
-        health.device_id = 'jetson_orin_nano_super'
+        health.node_name = "defect_inference"
+        health.device_id = "jetson_orin_nano_super"
 
         if self.latencies:
             health.fps = 1000.0 / (sum(self.latencies) / len(self.latencies))
@@ -652,7 +686,7 @@ class DefectInferenceNode(Node):
         health.last_error_time = float(self.last_error_time)
 
         elapsed = time.time() - self.start_time
-        health.status = 'healthy' if self.error_count == 0 else 'degraded'
+        health.status = "healthy" if self.error_count == 0 else "degraded"
         health.active_alerts = []
 
         self.health_pub.publish(health)
@@ -673,5 +707,5 @@ def main(args=None):
         rclpy.shutdown()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

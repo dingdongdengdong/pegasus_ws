@@ -37,5 +37,3 @@ CMake Error at /opt/ros/humble/share/rosidl_adapter/cmake/rosidl_adapt_interface
 Call Stack (most recent call first):
   /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)
   CMakeLists.txt:15 (rosidl_generate_interfaces)
-
-

@@ -12,53 +12,50 @@ Usage in Isaac Sim:
 Requires: ROS2 bridge extension enabled in Isaac Sim
 """
 
-import carb
+import cv2
+import numpy as np
 import omni.kit.app
 import omni.usd
-from omni.isaac.core import World
-from omni.isaac.core.utils.stage import add_reference_to_stage
-from omni.isaac.sensor import Camera
-from omni.isaac.ros2_bridge import ROS2Bridge
 import rclpy
-from rclpy.node import Node
-from sensor_msgs.msg import Image, CameraInfo, Imu
-from geometry_msgs.msg import TransformStamped, Vector3, Quaternion
-from nav_msgs.msg import Odometry
-from builtin_interfaces.msg import Time
-from tf2_msgs.msg import TFMessage
-import numpy as np
-import cv2
 from cv_bridge import CvBridge
+from geometry_msgs.msg import Quaternion, TransformStamped, Vector3
+from nav_msgs.msg import Odometry
+from omni.isaac.sensor import Camera
+from rclpy.node import Node
+from sensor_msgs.msg import CameraInfo, Image, Imu
+from tf2_msgs.msg import TFMessage
 
 
 class IsaacSimROS2BridgeTest(Node):
     """Test node running inside Isaac Sim to publish sensor data to ROS2."""
 
     def __init__(self):
-        super().__init__('isaac_sim_bridge_test')
+        super().__init__("isaac_sim_bridge_test")
 
         # ROS2 Publishers
-        self.image_pub = self.create_publisher(Image, '/camera/image_raw', 10)
-        self.camera_info_pub = self.create_publisher(CameraInfo, '/camera/camera_info', 10)
-        self.depth_pub = self.create_publisher(Image, '/camera/depth', 10)
-        self.imu_pub = self.create_publisher(Imu, '/imu', 10)
-        self.odom_pub = self.create_publisher(Odometry, '/drone/odom', 10)
-        self.tf_pub = self.create_publisher(TFMessage, '/tf', 10)
+        self.image_pub = self.create_publisher(Image, "/camera/image_raw", 10)
+        self.camera_info_pub = self.create_publisher(CameraInfo, "/camera/camera_info", 10)
+        self.depth_pub = self.create_publisher(Image, "/camera/depth", 10)
+        self.imu_pub = self.create_publisher(Imu, "/imu", 10)
+        self.odom_pub = self.create_publisher(Odometry, "/drone/odom", 10)
+        self.tf_pub = self.create_publisher(TFMessage, "/tf", 10)
 
         self.bridge = CvBridge()
-        self.frame_id = 'camera_link'
-        self.drone_frame = 'base_link'
-        self.world_frame = 'world'
+        self.frame_id = "camera_link"
+        self.drone_frame = "base_link"
+        self.world_frame = "world"
 
         # Isaac Sim camera
         self.camera = None
         self.camera_prim_path = "/World/Camera"
 
         # Timer for publishing
-        self.timer = self.create_timer(1.0/30.0, self.publish_sensor_data)
+        self.timer = self.create_timer(1.0 / 30.0, self.publish_sensor_data)
 
         self.get_logger().info("IsaacSimROS2BridgeTest initialized")
-        self.get_logger().info("Publishing to: /camera/image_raw, /camera/camera_info, /camera/depth")
+        self.get_logger().info(
+            "Publishing to: /camera/image_raw, /camera/camera_info, /camera/depth"
+        )
         self.get_logger().info("              /imu, /drone/odom, /tf")
 
     def setup_camera(self, width=1280, height=720):
@@ -97,7 +94,7 @@ class IsaacSimROS2BridgeTest(Node):
                     # Convert RGBA to BGR for ROS
                     bgr = cv2.cvtColor(rgb[:, :, :3], cv2.COLOR_RGB2BGR)
 
-                    img_msg = self.bridge.cv2_to_imgmsg(bgr, encoding='bgr8')
+                    img_msg = self.bridge.cv2_to_imgmsg(bgr, encoding="bgr8")
                     img_msg.header.stamp = stamp
                     img_msg.header.frame_id = self.frame_id
                     self.image_pub.publish(img_msg)
@@ -109,7 +106,9 @@ class IsaacSimROS2BridgeTest(Node):
                     # Depth (if available)
                     depth = self.camera.get_depth()
                     if depth is not None:
-                        depth_msg = self.bridge.cv2_to_imgmsg(depth.astype(np.float32), encoding='32FC1')
+                        depth_msg = self.bridge.cv2_to_imgmsg(
+                            depth.astype(np.float32), encoding="32FC1"
+                        )
                         depth_msg.header.stamp = stamp
                         depth_msg.header.frame_id = self.frame_id
                         self.depth_pub.publish(depth_msg)
@@ -119,7 +118,7 @@ class IsaacSimROS2BridgeTest(Node):
         # 2. IMU Data (simulated)
         imu_msg = Imu()
         imu_msg.header.stamp = stamp
-        imu_msg.header.frame_id = 'imu_link'
+        imu_msg.header.frame_id = "imu_link"
         imu_msg.orientation = Quaternion(x=0.0, y=0.0, z=0.0, w=1.0)
         imu_msg.orientation_covariance = [0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01]
         imu_msg.angular_velocity = Vector3(x=0.0, y=0.0, z=0.0)
@@ -180,15 +179,24 @@ class IsaacSimROS2BridgeTest(Node):
         cam_info.header.frame_id = self.frame_id
         cam_info.width = width
         cam_info.height = height
-        cam_info.distortion_model = 'plumb_bob'
+        cam_info.distortion_model = "plumb_bob"
         cam_info.d = [0.0, 0.0, 0.0, 0.0, 0.0]
-        cam_info.k = [float(fx), 0.0, float(cx),
-                      0.0, float(fy), float(cy),
-                      0.0, 0.0, 1.0]
+        cam_info.k = [float(fx), 0.0, float(cx), 0.0, float(fy), float(cy), 0.0, 0.0, 1.0]
         cam_info.r = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
-        cam_info.p = [float(fx), 0.0, float(cx), 0.0,
-                      0.0, float(fy), float(cy), 0.0,
-                      0.0, 0.0, 1.0, 0.0]
+        cam_info.p = [
+            float(fx),
+            0.0,
+            float(cx),
+            0.0,
+            0.0,
+            float(fy),
+            float(cy),
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+        ]
         return cam_info
 
 
@@ -222,5 +230,5 @@ def main():
         pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

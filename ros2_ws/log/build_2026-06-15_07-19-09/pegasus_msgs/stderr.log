@@ -4,5 +4,3 @@ CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfac
   package.xml
 Call Stack (most recent call first):
   CMakeLists.txt:15 (rosidl_generate_interfaces)
-
-

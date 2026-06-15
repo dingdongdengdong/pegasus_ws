@@ -17,12 +17,12 @@
 [0.412s]   --output-file
 [0.412s]   /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/rosidl_adapter/pegasus_msgs.idls)
 [0.412s]   returned error code 1:
-[0.412s] 
+[0.412s]
 [0.412s]   Error processing 'sensor_msgs/msg/CompressedImage mask' of
 [0.412s]   'pegasus_msgs/DefectDetection': 'sensor_msgs/msg/CompressedImage'
-[0.413s] 
+[0.413s]
 [0.413s]   Traceback (most recent call last):
-[0.413s] 
+[0.413s]
 [0.413s]     File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
 [0.413s]       return _run_code(code, main_globals, None,
 [0.413s]     File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
@@ -41,14 +41,14 @@
 [0.415s]       super(Type, self).__init__(
 [0.415s]     File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosidl_adapter/parser.py", line 190, in __init__
 [0.415s]       raise InvalidResourceName(type_string)
-[0.415s] 
+[0.415s]
 [0.415s]   rosidl_adapter.parser.InvalidResourceName: sensor_msgs/msg/CompressedImage
-[0.415s] 
+[0.415s]
 [0.415s] Call Stack (most recent call first):
 [0.415s]   /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:130 (rosidl_adapt_interfaces)
 [0.415s]   CMakeLists.txt:15 (rosidl_generate_interfaces)
-[0.415s] 
-[0.416s] 
+[0.415s]
+[0.416s]
 [0.416s] -- Configuring incomplete, errors occurred!
 [0.416s] See also "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/CMakeFiles/CMakeOutput.log".
 [0.420s] Invoked command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs

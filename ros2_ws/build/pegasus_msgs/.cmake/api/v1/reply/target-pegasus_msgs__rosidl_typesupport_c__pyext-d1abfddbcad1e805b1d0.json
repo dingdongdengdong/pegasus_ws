@@ -1,14 +1,14 @@
 {
-	"artifacts" : 
+	"artifacts" :
 	[
 		{
 			"path" : "rosidl_generator_py/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so"
 		}
 	],
 	"backtrace" : 5,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_library",
 			"include",
@@ -23,7 +23,7 @@
 			"find_package",
 			"target_include_directories"
 		],
-		"files" : 
+		"files" :
 		[
 			"/opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake",
 			"/opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake",
@@ -34,7 +34,7 @@
 			"/opt/ros/humble/share/ament_cmake_ros/cmake/ament_cmake_rosConfig.cmake",
 			"/opt/ros/humble/share/rosidl_typesupport_fastrtps_c/cmake/rosidl_typesupport_fastrtps_c_generate_interfaces.cmake"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 3
@@ -243,10 +243,10 @@
 			}
 		]
 	},
-	"compileGroups" : 
+	"compileGroups" :
 	[
 		{
-			"compileCommandFragments" : 
+			"compileCommandFragments" :
 			[
 				{
 					"fragment" : "-fPIC"
@@ -260,7 +260,7 @@
 					"fragment" : "-Wextra"
 				}
 			],
-			"defines" : 
+			"defines" :
 			[
 				{
 					"backtrace" : 16,
@@ -278,7 +278,7 @@
 					"define" : "pegasus_msgs__rosidl_typesupport_c__pyext_EXPORTS"
 				}
 			],
-			"includes" : 
+			"includes" :
 			[
 				{
 					"backtrace" : 29,
@@ -369,13 +369,13 @@
 				}
 			],
 			"language" : "C",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0
 			]
 		}
 	],
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"backtrace" : 6,
@@ -395,9 +395,9 @@
 		}
 	],
 	"id" : "pegasus_msgs__rosidl_typesupport_c__pyext::@6890427a1f51a3e7e1df",
-	"link" : 
+	"link" :
 	{
-		"commandFragments" : 
+		"commandFragments" :
 		[
 			{
 				"fragment" : "",
@@ -652,22 +652,22 @@
 	},
 	"name" : "pegasus_msgs__rosidl_typesupport_c__pyext",
 	"nameOnDisk" : "pegasus_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
-	"paths" : 
+	"paths" :
 	{
 		"build" : ".",
 		"source" : "."
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "Source Files",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 5,

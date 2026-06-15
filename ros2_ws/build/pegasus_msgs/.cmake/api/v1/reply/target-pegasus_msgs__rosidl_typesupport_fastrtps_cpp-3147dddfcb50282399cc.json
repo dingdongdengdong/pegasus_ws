@@ -1,14 +1,14 @@
 {
-	"artifacts" : 
+	"artifacts" :
 	[
 		{
 			"path" : "libpegasus_msgs__rosidl_typesupport_fastrtps_cpp.so"
 		}
 	],
 	"backtrace" : 5,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_library",
 			"include",
@@ -26,7 +26,7 @@
 			"target_include_directories",
 			"set_target_properties"
 		],
-		"files" : 
+		"files" :
 		[
 			"/opt/ros/humble/share/rosidl_typesupport_fastrtps_cpp/cmake/rosidl_typesupport_fastrtps_cpp_generate_interfaces.cmake",
 			"/opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake",
@@ -39,7 +39,7 @@
 			"/opt/ros/humble/share/ament_cmake_ros/cmake/ament_cmake_rosConfig.cmake",
 			"/opt/ros/humble/share/rosidl_typesupport_fastrtps_c/cmake/rosidl_typesupport_fastrtps_c_generate_interfaces.cmake"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 3
@@ -204,10 +204,10 @@
 			}
 		]
 	},
-	"compileGroups" : 
+	"compileGroups" :
 	[
 		{
-			"compileCommandFragments" : 
+			"compileCommandFragments" :
 			[
 				{
 					"fragment" : "-fPIC"
@@ -232,7 +232,7 @@
 					"fragment" : "-std=gnu++14"
 				}
 			],
-			"defines" : 
+			"defines" :
 			[
 				{
 					"backtrace" : 13,
@@ -250,7 +250,7 @@
 					"define" : "ROS_PACKAGE_NAME=\"pegasus_msgs\""
 				}
 			],
-			"includes" : 
+			"includes" :
 			[
 				{
 					"backtrace" : 26,
@@ -317,15 +317,15 @@
 				}
 			],
 			"language" : "CXX",
-			"languageStandard" : 
+			"languageStandard" :
 			{
-				"backtraces" : 
+				"backtraces" :
 				[
 					28
 				],
 				"standard" : "14"
 			},
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0,
 				2,
@@ -335,7 +335,7 @@
 			]
 		}
 	],
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"backtrace" : 16,
@@ -343,9 +343,9 @@
 		}
 	],
 	"id" : "pegasus_msgs__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
-	"install" : 
+	"install" :
 	{
-		"destinations" : 
+		"destinations" :
 		[
 			{
 				"backtrace" : 8,
@@ -356,14 +356,14 @@
 				"path" : "lib"
 			}
 		],
-		"prefix" : 
+		"prefix" :
 		{
 			"path" : "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs"
 		}
 	},
-	"link" : 
+	"link" :
 	{
-		"commandFragments" : 
+		"commandFragments" :
 		[
 			{
 				"fragment" : "",
@@ -430,16 +430,16 @@
 	},
 	"name" : "pegasus_msgs__rosidl_typesupport_fastrtps_cpp",
 	"nameOnDisk" : "libpegasus_msgs__rosidl_typesupport_fastrtps_cpp.so",
-	"paths" : 
+	"paths" :
 	{
 		"build" : ".",
 		"source" : "."
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "Source Files",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0,
 				2,
@@ -450,7 +450,7 @@
 		},
 		{
 			"name" : "Header Files",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				1,
 				3,
@@ -461,13 +461,13 @@
 		},
 		{
 			"name" : "CMake Rules",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				10
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 5,

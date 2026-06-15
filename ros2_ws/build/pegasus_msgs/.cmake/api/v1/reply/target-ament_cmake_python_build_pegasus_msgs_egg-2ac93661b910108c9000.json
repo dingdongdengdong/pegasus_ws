@@ -1,8 +1,8 @@
 {
 	"backtrace" : 7,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_custom_target",
 			"_ament_cmake_python_install_package",
@@ -11,7 +11,7 @@
 			"ament_execute_extensions",
 			"rosidl_generate_interfaces"
 		],
-		"files" : 
+		"files" :
 		[
 			"/opt/ros/humble/share/ament_cmake_python/cmake/ament_python_install_package.cmake",
 			"/opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake",
@@ -19,7 +19,7 @@
 			"/opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake",
 			"CMakeLists.txt"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 4
@@ -66,7 +66,7 @@
 			}
 		]
 	},
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"id" : "ament_cmake_python_symlink_pegasus_msgs::@6890427a1f51a3e7e1df"
@@ -74,29 +74,29 @@
 	],
 	"id" : "ament_cmake_python_build_pegasus_msgs_egg::@6890427a1f51a3e7e1df",
 	"name" : "ament_cmake_python_build_pegasus_msgs_egg",
-	"paths" : 
+	"paths" :
 	{
 		"build" : ".",
 		"source" : "."
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0
 			]
 		},
 		{
 			"name" : "CMake Rules",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				1
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 7,

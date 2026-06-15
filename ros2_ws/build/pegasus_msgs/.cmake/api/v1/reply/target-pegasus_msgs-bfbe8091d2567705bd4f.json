@@ -1,8 +1,8 @@
 {
 	"backtrace" : 2,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_custom_target",
 			"rosidl_generate_interfaces",
@@ -10,7 +10,7 @@
 			"include",
 			"ament_execute_extensions"
 		],
-		"files" : 
+		"files" :
 		[
 			"/opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake",
 			"CMakeLists.txt",
@@ -25,7 +25,7 @@
 			"/opt/ros/humble/share/rosidl_typesupport_cpp/cmake/rosidl_typesupport_cpp_generate_interfaces.cmake",
 			"/opt/ros/humble/share/rosidl_generator_rs/cmake/rosidl_generator_rs_generate_interfaces.cmake"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 1
@@ -194,7 +194,7 @@
 			}
 		]
 	},
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"backtrace" : 6,
@@ -235,16 +235,16 @@
 	],
 	"id" : "pegasus_msgs::@6890427a1f51a3e7e1df",
 	"name" : "pegasus_msgs",
-	"paths" : 
+	"paths" :
 	{
 		"build" : ".",
 		"source" : "."
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0,
 				1,
@@ -256,13 +256,13 @@
 		},
 		{
 			"name" : "CMake Rules",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				6
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 2,

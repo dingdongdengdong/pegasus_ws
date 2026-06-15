@@ -1,14 +1,14 @@
 {
-	"artifacts" : 
+	"artifacts" :
 	[
 		{
 			"path" : "rosidl_generator_py/pegasus_msgs/libpegasus_msgs__rosidl_generator_py.so"
 		}
 	],
 	"backtrace" : 5,
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
-		"commands" : 
+		"commands" :
 		[
 			"add_library",
 			"include",
@@ -25,7 +25,7 @@
 			"find_package",
 			"target_include_directories"
 		],
-		"files" : 
+		"files" :
 		[
 			"/opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake",
 			"/opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake",
@@ -37,7 +37,7 @@
 			"/opt/ros/humble/share/ament_cmake_ros/cmake/ament_cmake_rosConfig.cmake",
 			"/opt/ros/humble/share/rosidl_typesupport_fastrtps_c/cmake/rosidl_typesupport_fastrtps_c_generate_interfaces.cmake"
 		],
-		"nodes" : 
+		"nodes" :
 		[
 			{
 				"file" : 3
@@ -192,10 +192,10 @@
 			}
 		]
 	},
-	"compileGroups" : 
+	"compileGroups" :
 	[
 		{
-			"compileCommandFragments" : 
+			"compileCommandFragments" :
 			[
 				{
 					"fragment" : "-fPIC"
@@ -209,7 +209,7 @@
 					"fragment" : "-Wextra"
 				}
 			],
-			"defines" : 
+			"defines" :
 			[
 				{
 					"backtrace" : 12,
@@ -223,7 +223,7 @@
 					"define" : "pegasus_msgs__rosidl_generator_py_EXPORTS"
 				}
 			],
-			"includes" : 
+			"includes" :
 			[
 				{
 					"backtrace" : 26,
@@ -274,7 +274,7 @@
 				}
 			],
 			"language" : "C",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0,
 				1,
@@ -284,7 +284,7 @@
 			]
 		}
 	],
-	"dependencies" : 
+	"dependencies" :
 	[
 		{
 			"backtrace" : 12,
@@ -300,9 +300,9 @@
 		}
 	],
 	"id" : "pegasus_msgs__rosidl_generator_py::@6890427a1f51a3e7e1df",
-	"install" : 
+	"install" :
 	{
-		"destinations" : 
+		"destinations" :
 		[
 			{
 				"backtrace" : 8,
@@ -313,14 +313,14 @@
 				"path" : "lib"
 			}
 		],
-		"prefix" : 
+		"prefix" :
 		{
 			"path" : "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs"
 		}
 	},
-	"link" : 
+	"link" :
 	{
-		"commandFragments" : 
+		"commandFragments" :
 		[
 			{
 				"fragment" : "",
@@ -427,16 +427,16 @@
 	},
 	"name" : "pegasus_msgs__rosidl_generator_py",
 	"nameOnDisk" : "libpegasus_msgs__rosidl_generator_py.so",
-	"paths" : 
+	"paths" :
 	{
 		"build" : ".",
 		"source" : "."
 	},
-	"sourceGroups" : 
+	"sourceGroups" :
 	[
 		{
 			"name" : "Source Files",
-			"sourceIndexes" : 
+			"sourceIndexes" :
 			[
 				0,
 				1,
@@ -446,7 +446,7 @@
 			]
 		}
 	],
-	"sources" : 
+	"sources" :
 	[
 		{
 			"backtrace" : 5,

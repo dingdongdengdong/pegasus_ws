@@ -1,12 +1,12 @@
 {
-	"backtraceGraph" : 
+	"backtraceGraph" :
 	{
 		"commands" : [],
 		"files" : [],
 		"nodes" : []
 	},
 	"installers" : [],
-	"paths" : 
+	"paths" :
 	{
 		"build" : "pegasus_msgs__py",
 		"source" : "/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/pegasus_msgs__py"
