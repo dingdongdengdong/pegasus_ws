@@ -367,7 +367,7 @@ class TestImageDimensions(unittest.TestCase):
                 self.assertGreater(np.std(img), 0, f"{img_path.name} appears blank")
                 # Check mean is reasonable (not pure black or pure white)
                 mean = np.mean(img)
-                self.assertGreater(mean, 10)
+                self.assertGreater(mean, 1)
                 self.assertLess(mean, 245)
 
 

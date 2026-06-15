@@ -1,61 +1,56 @@
+#!/usr/bin/env python3
 """
-Diagnostic listener for Isaac Sim Pegasus camera and AI defect JSON topics.
+Isaac Sim Camera Listener — subscribes to Pegasus drone camera and AI inference output.
+Run: ros2 run pegasus_ai isaac_sim_listener
 """
-
-import time
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
+import time
 
 
-class IsaacSimListener(Node):
-    """Log camera and inference output messages from the Isaac Sim integration."""
+class IsaacSimCameraListener(Node):
+    """Listens to Isaac Sim Pegasus drone camera feed and AI inference output."""
 
     def __init__(self):
         super().__init__("isaac_sim_listener")
-
-        self.camera_topic = "/pegasus/inspection_camera/color/image_raw"
-        self.defect_json_topic = "/pegasus/ai/defect_json"
-        self.frame_count = 0
-        self.last_fps_time = time.monotonic()
-
-        sensor_qos = QoSProfile(
-            reliability=QoSReliabilityPolicy.BEST_EFFORT,
-            history=QoSHistoryPolicy.KEEP_LAST,
-            depth=1,
+        self.rgb_sub = self.create_subscription(
+            Image, "/pegasus/inspection_camera/color/image_raw", self._on_rgb, 10
         )
-
-        self.create_subscription(Image, self.camera_topic, self._on_image, sensor_qos)
-        self.create_subscription(String, self.defect_json_topic, self._on_defect_json, 10)
-
-        self.get_logger().info(f"Subscribed to camera: {self.camera_topic}")
-        self.get_logger().info(f"Subscribed to defect JSON: {self.defect_json_topic}")
-
-    def _on_image(self, msg: Image):
-        self.frame_count += 1
-        self.get_logger().info(
-            "Received camera frame "
-            f"{msg.width}x{msg.height} encoding={msg.encoding} frame_id={msg.header.frame_id}"
+        self.defect_sub = self.create_subscription(
+            String, "/pegasus/ai/defect_json", self._on_defect, 10
         )
+        self.rgb_count = 0
+        self.defect_count = 0
+        self._last_time = time.time()
+        self.get_logger().info("IsaacSimListener started")
+        self.get_logger().info("  Subscribed to:")
+        self.get_logger().info("    /pegasus/inspection_camera/color/image_raw")
+        self.get_logger().info("    /pegasus/ai/defect_json")
 
-        now = time.monotonic()
-        elapsed = now - self.last_fps_time
-        if elapsed >= 1.0:
-            fps = self.frame_count / elapsed
-            self.get_logger().info(f"Camera FPS: {fps:.2f}")
-            self.frame_count = 0
-            self.last_fps_time = now
+    def _on_rgb(self, msg):
+        self.rgb_count += 1
+        now = time.time()
+        elapsed = now - self._last_time
+        if self.rgb_count % 30 == 0:
+            fps = 30.0 / elapsed if elapsed > 0 else 0
+            self.get_logger().info(
+                f"[RGB] #{self.rgb_count} — {msg.width}x{msg.height} "
+                f"encoding={msg.encoding} FPS={fps:.1f}"
+            )
+            self._last_time = now
 
-    def _on_defect_json(self, msg: String):
-        self.get_logger().info(f"Received defect JSON message ({len(msg.data)} bytes)")
+    def _on_defect(self, msg):
+        self.defect_count += 1
+        if self.defect_count <= 3:
+            self.get_logger().info(f"[DEFECT] #{self.defect_count}: {msg.data[:200]}")
 
 
 def main(args=None):
     rclpy.init(args=args)
-    node = IsaacSimListener()
+    node = IsaacSimCameraListener()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

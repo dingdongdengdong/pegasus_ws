@@ -40,5 +40,5 @@ inference_node:
 
     # Debug
     publish_annotated_image: false
-    annotated_image_topic: "/pegasus/ai/annotated_image"
+    annotated_image_topic: "/ai/annotated_image"
     log_level: "INFO"

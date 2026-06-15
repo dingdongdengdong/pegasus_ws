@@ -1,0 +1,4572 @@
+{
+  "dataset": "crane_inspection_synthetic_advanced",
+  "num_images": 100,
+  "classes": [
+    "crack",
+    "corrosion",
+    "paint_damage"
+  ],
+  "class_id_map": {
+    "crack": 0,
+    "corrosion": 1,
+    "paint_damage": 2
+  },
+  "image_size": [
+    640,
+    640
+  ],
+  "lighting_modes": [
+    "bright",
+    "overcast",
+    "dusk",
+    "dawn",
+    "shadowed"
+  ],
+  "camera_angles": [
+    "front_center",
+    "front_left",
+    "front_right",
+    "side_left",
+    "side_right",
+    "low_angle",
+    "high_angle",
+    "corner_view"
+  ],
+  "generation_params": {
+    "description": "Advanced synthetic data generator with OpenCV-based rendering",
+    "defect_types": [
+      "crack",
+      "corrosion",
+      "paint_damage"
+    ],
+    "num_lighting_modes": 5,
+    "num_camera_angles": 8
+  },
+  "samples": [
+    {
+      "image_id": 1,
+      "image_filename": "frame_000001.png",
+      "label_filename": "frame_000001.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -3.54,
+        "tilt": -0.84,
+        "dist": 0.944
+      },
+      "lighting_params": {
+        "brightness": 0.515,
+        "contrast": 0.644,
+        "noise_std": 0.015,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.558,
+          "width": 2.8,
+          "length": 62.8
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.533,
+          "width": 3.17,
+          "length": 108.6
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.393,
+          "width": 2.47,
+          "length": 78.6
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.475,
+          "width": 2.73,
+          "length": 65.2
+        }
+      ]
+    },
+    {
+      "image_id": 2,
+      "image_filename": "frame_000002.png",
+      "label_filename": "frame_000002.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": 2.19,
+        "tilt": 19.41,
+        "dist": 0.949
+      },
+      "lighting_params": {
+        "brightness": 0.631,
+        "contrast": 0.664,
+        "noise_std": 0.0144,
+        "blur_kernel": 0,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.628,
+          "width": 3.46,
+          "length": 29.2
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.784,
+          "width": 1.94,
+          "length": 37.2
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.351,
+          "width": 1.89,
+          "length": 116.4
+        }
+      ]
+    },
+    {
+      "image_id": 3,
+      "image_filename": "frame_000003.png",
+      "label_filename": "frame_000003.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 27.63,
+        "tilt": 8.62,
+        "dist": 1.09
+      },
+      "lighting_params": {
+        "brightness": 0.311,
+        "contrast": 1.01,
+        "noise_std": 0.0167,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.838,
+          "width": 3.18,
+          "length": 63.5
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.315,
+          "width": 2.76,
+          "length": 60.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.313,
+          "width": 2.34,
+          "length": 79.8
+        }
+      ]
+    },
+    {
+      "image_id": 4,
+      "image_filename": "frame_000004.png",
+      "label_filename": "frame_000004.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 31.39,
+        "tilt": 9.46,
+        "dist": 1.132
+      },
+      "lighting_params": {
+        "brightness": 0.47,
+        "contrast": 1.171,
+        "noise_std": 0.0069,
+        "blur_kernel": 0,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 12,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.891,
+          "width": 3.42,
+          "length": 72.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.775,
+          "width": 3.96,
+          "length": 99.4
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.811,
+          "width": 3.14,
+          "length": 44.9
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.853,
+          "width": 2.27,
+          "length": 74.5
+        }
+      ]
+    },
+    {
+      "image_id": 5,
+      "image_filename": "frame_000005.png",
+      "label_filename": "frame_000005.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 1.28,
+        "tilt": -1.19,
+        "dist": 0.907
+      },
+      "lighting_params": {
+        "brightness": 0.53,
+        "contrast": 0.618,
+        "noise_std": 0.0206,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.693,
+          "width": 2.29,
+          "length": 73.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.605,
+          "width": 1.88,
+          "length": 83.5
+        }
+      ]
+    },
+    {
+      "image_id": 6,
+      "image_filename": "frame_000006.png",
+      "label_filename": "frame_000006.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -0.98,
+        "tilt": -0.08,
+        "dist": 0.909
+      },
+      "lighting_params": {
+        "brightness": 0.449,
+        "contrast": 1.217,
+        "noise_std": 0.0179,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.562,
+          "width": 2.82,
+          "length": 94.5
+        }
+      ]
+    },
+    {
+      "image_id": 7,
+      "image_filename": "frame_000007.png",
+      "label_filename": "frame_000007.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 1.07,
+        "tilt": -12.25,
+        "dist": 0.971
+      },
+      "lighting_params": {
+        "brightness": 1.019,
+        "contrast": 1.124,
+        "noise_std": 0.0199,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.876,
+          "width": 3.39,
+          "length": 55.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.715,
+          "width": 2.81,
+          "length": 52.0
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.376,
+          "width": 2.89,
+          "length": 45.9
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.627,
+          "width": 2.71,
+          "length": 39.4
+        }
+      ]
+    },
+    {
+      "image_id": 8,
+      "image_filename": "frame_000008.png",
+      "label_filename": "frame_000008.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 48.05,
+        "tilt": 15.17,
+        "dist": 1.421
+      },
+      "lighting_params": {
+        "brightness": 0.275,
+        "contrast": 0.978,
+        "noise_std": 0.0244,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.478,
+          "width": 1.66,
+          "length": 44.2
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.563,
+          "width": 2.74,
+          "length": 99.3
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.797,
+          "width": 2.44,
+          "length": 105.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.481,
+          "width": 3.15,
+          "length": 93.4
+        }
+      ]
+    },
+    {
+      "image_id": 9,
+      "image_filename": "frame_000009.png",
+      "label_filename": "frame_000009.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 3.13,
+        "tilt": -15.68,
+        "dist": 0.958
+      },
+      "lighting_params": {
+        "brightness": 0.38,
+        "contrast": 1.213,
+        "noise_std": 0.0245,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.887,
+          "width": 2.83,
+          "length": 33.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.811,
+          "width": 2.22,
+          "length": 25.1
+        }
+      ]
+    },
+    {
+      "image_id": 10,
+      "image_filename": "frame_000010.png",
+      "label_filename": "frame_000010.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -14.32,
+        "tilt": 3.26,
+        "dist": 1.206
+      },
+      "lighting_params": {
+        "brightness": 0.266,
+        "contrast": 0.77,
+        "noise_std": 0.019,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.31,
+          "width": 3.98,
+          "length": 58.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.604,
+          "width": 2.77,
+          "length": 117.7
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.763,
+          "width": 2.78,
+          "length": 80.0
+        }
+      ]
+    },
+    {
+      "image_id": 11,
+      "image_filename": "frame_000011.png",
+      "label_filename": "frame_000011.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -2.45,
+        "tilt": 18.45,
+        "dist": 1.068
+      },
+      "lighting_params": {
+        "brightness": 0.321,
+        "contrast": 0.824,
+        "noise_std": 0.0077,
+        "blur_kernel": 1,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.791,
+          "width": 2.52,
+          "length": 50.8
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.429,
+          "width": 2.57,
+          "length": 102.9
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.38,
+          "width": 3.77,
+          "length": 34.5
+        }
+      ]
+    },
+    {
+      "image_id": 12,
+      "image_filename": "frame_000012.png",
+      "label_filename": "frame_000012.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 4.37,
+        "tilt": 0.09,
+        "dist": 1.064
+      },
+      "lighting_params": {
+        "brightness": 1.071,
+        "contrast": 1.142,
+        "noise_std": 0.021,
+        "blur_kernel": 1,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.477,
+          "width": 3.92,
+          "length": 111.9
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.735,
+          "width": 2.3,
+          "length": 69.9
+        }
+      ]
+    },
+    {
+      "image_id": 13,
+      "image_filename": "frame_000013.png",
+      "label_filename": "frame_000013.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 2.56,
+        "tilt": -15.11,
+        "dist": 0.837
+      },
+      "lighting_params": {
+        "brightness": 0.972,
+        "contrast": 1.067,
+        "noise_std": 0.0076,
+        "blur_kernel": 1,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 12,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.449,
+          "width": 3.58,
+          "length": 103.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.716,
+          "width": 3.88,
+          "length": 54.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.812,
+          "width": 2.09,
+          "length": 52.3
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.454,
+          "width": 2.19,
+          "length": 105.7
+        }
+      ]
+    },
+    {
+      "image_id": 14,
+      "image_filename": "frame_000014.png",
+      "label_filename": "frame_000014.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -19.28,
+        "tilt": 4.81,
+        "dist": 1.138
+      },
+      "lighting_params": {
+        "brightness": 0.44,
+        "contrast": 1.11,
+        "noise_std": 0.0085,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.551,
+          "width": 2.57,
+          "length": 99.4
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.611,
+          "width": 2.73,
+          "length": 95.7
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.624,
+          "width": 3.62,
+          "length": 35.4
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.607,
+          "width": 2.84,
+          "length": 33.3
+        }
+      ]
+    },
+    {
+      "image_id": 15,
+      "image_filename": "frame_000015.png",
+      "label_filename": "frame_000015.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 31.56,
+        "tilt": 9.05,
+        "dist": 1.198
+      },
+      "lighting_params": {
+        "brightness": 0.378,
+        "contrast": 1.316,
+        "noise_std": 0.0203,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.616,
+          "width": 3.31,
+          "length": 89.5
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.647,
+          "width": 3.97,
+          "length": 77.8
+        }
+      ]
+    },
+    {
+      "image_id": 16,
+      "image_filename": "frame_000016.png",
+      "label_filename": "frame_000016.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 4.39,
+        "tilt": -13.67,
+        "dist": 0.907
+      },
+      "lighting_params": {
+        "brightness": 0.444,
+        "contrast": 1.208,
+        "noise_std": 0.0051,
+        "blur_kernel": 0,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 12,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.78,
+          "width": 3.48,
+          "length": 105.3
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.839,
+          "width": 1.99,
+          "length": 116.6
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.555,
+          "width": 2.19,
+          "length": 104.7
+        }
+      ]
+    },
+    {
+      "image_id": 17,
+      "image_filename": "frame_000017.png",
+      "label_filename": "frame_000017.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 40.99,
+        "tilt": 17.31,
+        "dist": 1.276
+      },
+      "lighting_params": {
+        "brightness": 0.285,
+        "contrast": 0.854,
+        "noise_std": 0.0227,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.428,
+          "width": 2.5,
+          "length": 41.0
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.462,
+          "width": 1.89,
+          "length": 96.1
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.643,
+          "width": 3.03,
+          "length": 77.6
+        }
+      ]
+    },
+    {
+      "image_id": 18,
+      "image_filename": "frame_000018.png",
+      "label_filename": "frame_000018.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 4.31,
+        "tilt": -2.71,
+        "dist": 1.003
+      },
+      "lighting_params": {
+        "brightness": 0.418,
+        "contrast": 1.308,
+        "noise_std": 0.0233,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.654,
+          "width": 1.76,
+          "length": 93.0
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.436,
+          "width": 1.61,
+          "length": 100.9
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.417,
+          "width": 2.3,
+          "length": 95.2
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.88,
+          "width": 1.89,
+          "length": 30.0
+        }
+      ]
+    },
+    {
+      "image_id": 19,
+      "image_filename": "frame_000019.png",
+      "label_filename": "frame_000019.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -30.15,
+        "tilt": 8.2,
+        "dist": 1.268
+      },
+      "lighting_params": {
+        "brightness": 0.443,
+        "contrast": 1.083,
+        "noise_std": 0.0177,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 2,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.525,
+          "width": 3.46,
+          "length": 88.6
+        }
+      ]
+    },
+    {
+      "image_id": 20,
+      "image_filename": "frame_000020.png",
+      "label_filename": "frame_000020.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 25.31,
+        "tilt": 8.04,
+        "dist": 1.215
+      },
+      "lighting_params": {
+        "brightness": 0.492,
+        "contrast": 1.002,
+        "noise_std": 0.0219,
+        "blur_kernel": 0,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.536,
+          "width": 1.74,
+          "length": 78.9
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.445,
+          "width": 3.41,
+          "length": 104.1
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.43,
+          "width": 2.77,
+          "length": 77.6
+        }
+      ]
+    },
+    {
+      "image_id": 21,
+      "image_filename": "frame_000021.png",
+      "label_filename": "frame_000021.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": 1.77,
+        "tilt": 20.13,
+        "dist": 1.027
+      },
+      "lighting_params": {
+        "brightness": 0.33,
+        "contrast": 0.818,
+        "noise_std": 0.0081,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 22,
+      "image_filename": "frame_000022.png",
+      "label_filename": "frame_000022.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -29.57,
+        "tilt": 9.94,
+        "dist": 1.107
+      },
+      "lighting_params": {
+        "brightness": 0.549,
+        "contrast": 0.722,
+        "noise_std": 0.0155,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.892,
+          "width": 2.46,
+          "length": 119.3
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.654,
+          "width": 1.6,
+          "length": 118.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.683,
+          "width": 2.44,
+          "length": 64.9
+        }
+      ]
+    },
+    {
+      "image_id": 23,
+      "image_filename": "frame_000023.png",
+      "label_filename": "frame_000023.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 4.21,
+        "tilt": -16.98,
+        "dist": 0.85
+      },
+      "lighting_params": {
+        "brightness": 0.429,
+        "contrast": 1.157,
+        "noise_std": 0.0093,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.821,
+          "width": 3.01,
+          "length": 48.5
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.747,
+          "width": 1.51,
+          "length": 46.8
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.312,
+          "width": 2.88,
+          "length": 48.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.498,
+          "width": 2.82,
+          "length": 112.7
+        }
+      ]
+    },
+    {
+      "image_id": 24,
+      "image_filename": "frame_000024.png",
+      "label_filename": "frame_000024.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -33.33,
+        "tilt": 9.1,
+        "dist": 1.269
+      },
+      "lighting_params": {
+        "brightness": 0.687,
+        "contrast": 0.693,
+        "noise_std": 0.0084,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.508,
+          "width": 1.75,
+          "length": 53.8
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.31,
+          "width": 2.11,
+          "length": 94.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.717,
+          "width": 2.59,
+          "length": 106.1
+        }
+      ]
+    },
+    {
+      "image_id": 25,
+      "image_filename": "frame_000025.png",
+      "label_filename": "frame_000025.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -34.37,
+        "tilt": 8.53,
+        "dist": 1.089
+      },
+      "lighting_params": {
+        "brightness": 0.487,
+        "contrast": 1.265,
+        "noise_std": 0.0233,
+        "blur_kernel": 1,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.773,
+          "width": 2.8,
+          "length": 34.3
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.384,
+          "width": 2.67,
+          "length": 92.9
+        }
+      ]
+    },
+    {
+      "image_id": 26,
+      "image_filename": "frame_000026.png",
+      "label_filename": "frame_000026.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 42.8,
+        "tilt": 12.34,
+        "dist": 1.284
+      },
+      "lighting_params": {
+        "brightness": 0.446,
+        "contrast": 1.143,
+        "noise_std": 0.0183,
+        "blur_kernel": 0,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.791,
+          "width": 3.98,
+          "length": 22.4
+        }
+      ]
+    },
+    {
+      "image_id": 27,
+      "image_filename": "frame_000027.png",
+      "label_filename": "frame_000027.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 45.92,
+        "tilt": 14.16,
+        "dist": 1.271
+      },
+      "lighting_params": {
+        "brightness": 0.295,
+        "contrast": 0.823,
+        "noise_std": 0.0242,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.792,
+          "width": 1.51,
+          "length": 65.3
+        }
+      ]
+    },
+    {
+      "image_id": 28,
+      "image_filename": "frame_000028.png",
+      "label_filename": "frame_000028.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -0.55,
+        "tilt": 18.65,
+        "dist": 0.928
+      },
+      "lighting_params": {
+        "brightness": 0.689,
+        "contrast": 0.768,
+        "noise_std": 0.0093,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.388,
+          "width": 3.83,
+          "length": 49.4
+        }
+      ]
+    },
+    {
+      "image_id": 29,
+      "image_filename": "frame_000029.png",
+      "label_filename": "frame_000029.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 31.94,
+        "tilt": 12.53,
+        "dist": 1.145
+      },
+      "lighting_params": {
+        "brightness": 0.379,
+        "contrast": 1.242,
+        "noise_std": 0.0068,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.324,
+          "width": 1.63,
+          "length": 30.2
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.732,
+          "width": 2.59,
+          "length": 57.1
+        }
+      ]
+    },
+    {
+      "image_id": 30,
+      "image_filename": "frame_000030.png",
+      "label_filename": "frame_000030.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 14.17,
+        "tilt": 7.51,
+        "dist": 1.056
+      },
+      "lighting_params": {
+        "brightness": 0.533,
+        "contrast": 0.723,
+        "noise_std": 0.0188,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.375,
+          "width": 3.15,
+          "length": 67.5
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.596,
+          "width": 3.4,
+          "length": 111.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.693,
+          "width": 3.51,
+          "length": 34.5
+        }
+      ]
+    },
+    {
+      "image_id": 31,
+      "image_filename": "frame_000031.png",
+      "label_filename": "frame_000031.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": -1.47,
+        "tilt": -12.48,
+        "dist": 0.908
+      },
+      "lighting_params": {
+        "brightness": 0.316,
+        "contrast": 0.806,
+        "noise_std": 0.0083,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 32,
+      "image_filename": "frame_000032.png",
+      "label_filename": "frame_000032.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -28.07,
+        "tilt": 7.36,
+        "dist": 1.234
+      },
+      "lighting_params": {
+        "brightness": 1.034,
+        "contrast": 1.009,
+        "noise_std": 0.0222,
+        "blur_kernel": 1,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.891,
+          "width": 2.44,
+          "length": 53.5
+        }
+      ]
+    },
+    {
+      "image_id": 33,
+      "image_filename": "frame_000033.png",
+      "label_filename": "frame_000033.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -0.99,
+        "tilt": -0.36,
+        "dist": 0.917
+      },
+      "lighting_params": {
+        "brightness": 0.283,
+        "contrast": 0.931,
+        "noise_std": 0.009,
+        "blur_kernel": 1,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.42,
+          "width": 2.54,
+          "length": 45.6
+        }
+      ]
+    },
+    {
+      "image_id": 34,
+      "image_filename": "frame_000034.png",
+      "label_filename": "frame_000034.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 4.02,
+        "tilt": -12.85,
+        "dist": 0.832
+      },
+      "lighting_params": {
+        "brightness": 0.519,
+        "contrast": 0.721,
+        "noise_std": 0.0091,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.393,
+          "width": 3.15,
+          "length": 23.9
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.383,
+          "width": 2.84,
+          "length": 54.2
+        }
+      ]
+    },
+    {
+      "image_id": 35,
+      "image_filename": "frame_000035.png",
+      "label_filename": "frame_000035.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -10.78,
+        "tilt": 6.09,
+        "dist": 1.099
+      },
+      "lighting_params": {
+        "brightness": 0.992,
+        "contrast": 1.001,
+        "noise_std": 0.0139,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.486,
+          "width": 2.62,
+          "length": 64.2
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.354,
+          "width": 3.93,
+          "length": 116.3
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.723,
+          "width": 2.3,
+          "length": 77.7
+        }
+      ]
+    },
+    {
+      "image_id": 36,
+      "image_filename": "frame_000036.png",
+      "label_filename": "frame_000036.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 4.56,
+        "tilt": -17.28,
+        "dist": 0.88
+      },
+      "lighting_params": {
+        "brightness": 0.482,
+        "contrast": 0.955,
+        "noise_std": 0.0247,
+        "blur_kernel": 1,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.595,
+          "width": 2.05,
+          "length": 91.8
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.457,
+          "width": 2.72,
+          "length": 38.7
+        }
+      ]
+    },
+    {
+      "image_id": 37,
+      "image_filename": "frame_000037.png",
+      "label_filename": "frame_000037.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 48.73,
+        "tilt": 16.84,
+        "dist": 1.313
+      },
+      "lighting_params": {
+        "brightness": 0.444,
+        "contrast": 1.064,
+        "noise_std": 0.0151,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.391,
+          "width": 1.86,
+          "length": 90.4
+        }
+      ]
+    },
+    {
+      "image_id": 38,
+      "image_filename": "frame_000038.png",
+      "label_filename": "frame_000038.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": -4.98,
+        "tilt": -12.44,
+        "dist": 0.957
+      },
+      "lighting_params": {
+        "brightness": 0.61,
+        "contrast": 0.701,
+        "noise_std": 0.0202,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.404,
+          "width": 2.46,
+          "length": 57.1
+        }
+      ]
+    },
+    {
+      "image_id": 39,
+      "image_filename": "frame_000039.png",
+      "label_filename": "frame_000039.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -3.55,
+        "tilt": 19.77,
+        "dist": 0.975
+      },
+      "lighting_params": {
+        "brightness": 1.029,
+        "contrast": 1.029,
+        "noise_std": 0.008,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 40,
+      "image_filename": "frame_000040.png",
+      "label_filename": "frame_000040.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -14.9,
+        "tilt": 3.97,
+        "dist": 1.004
+      },
+      "lighting_params": {
+        "brightness": 0.433,
+        "contrast": 1.273,
+        "noise_std": 0.0183,
+        "blur_kernel": 0,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 41,
+      "image_filename": "frame_000041.png",
+      "label_filename": "frame_000041.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -26.77,
+        "tilt": 10.74,
+        "dist": 1.175
+      },
+      "lighting_params": {
+        "brightness": 0.443,
+        "contrast": 1.035,
+        "noise_std": 0.0204,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.445,
+          "width": 1.86,
+          "length": 56.6
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.567,
+          "width": 2.86,
+          "length": 82.5
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.462,
+          "width": 1.94,
+          "length": 35.2
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.834,
+          "width": 2.7,
+          "length": 78.6
+        }
+      ]
+    },
+    {
+      "image_id": 42,
+      "image_filename": "frame_000042.png",
+      "label_filename": "frame_000042.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -29.5,
+        "tilt": 10.09,
+        "dist": 1.143
+      },
+      "lighting_params": {
+        "brightness": 0.44,
+        "contrast": 1.309,
+        "noise_std": 0.0145,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.323,
+          "width": 3.4,
+          "length": 30.7
+        }
+      ]
+    },
+    {
+      "image_id": 43,
+      "image_filename": "frame_000043.png",
+      "label_filename": "frame_000043.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 43.13,
+        "tilt": 13.6,
+        "dist": 1.218
+      },
+      "lighting_params": {
+        "brightness": 0.928,
+        "contrast": 1.065,
+        "noise_std": 0.0092,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 2,
+      "classes_present": [
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.585,
+          "width": 1.6,
+          "length": 78.2
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.898,
+          "width": 1.63,
+          "length": 81.1
+        }
+      ]
+    },
+    {
+      "image_id": 44,
+      "image_filename": "frame_000044.png",
+      "label_filename": "frame_000044.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 2.33,
+        "tilt": -2.84,
+        "dist": 1.012
+      },
+      "lighting_params": {
+        "brightness": 0.563,
+        "contrast": 1.007,
+        "noise_std": 0.0237,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.538,
+          "width": 2.8,
+          "length": 35.6
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.344,
+          "width": 1.51,
+          "length": 44.2
+        }
+      ]
+    },
+    {
+      "image_id": 45,
+      "image_filename": "frame_000045.png",
+      "label_filename": "frame_000045.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -10.81,
+        "tilt": 3.16,
+        "dist": 1.038
+      },
+      "lighting_params": {
+        "brightness": 0.325,
+        "contrast": 0.99,
+        "noise_std": 0.0101,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.88,
+          "width": 3.98,
+          "length": 49.4
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.332,
+          "width": 2.38,
+          "length": 29.5
+        }
+      ]
+    },
+    {
+      "image_id": 46,
+      "image_filename": "frame_000046.png",
+      "label_filename": "frame_000046.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 0.95,
+        "tilt": 2.27,
+        "dist": 0.996
+      },
+      "lighting_params": {
+        "brightness": 1.104,
+        "contrast": 1.115,
+        "noise_std": 0.0236,
+        "blur_kernel": 1,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 47,
+      "image_filename": "frame_000047.png",
+      "label_filename": "frame_000047.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -2.23,
+        "tilt": 19.46,
+        "dist": 0.924
+      },
+      "lighting_params": {
+        "brightness": 1.013,
+        "contrast": 1.054,
+        "noise_std": 0.0071,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.614,
+          "width": 2.05,
+          "length": 64.1
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.59,
+          "width": 1.7,
+          "length": 30.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.775,
+          "width": 2.53,
+          "length": 30.2
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.609,
+          "width": 2.37,
+          "length": 59.2
+        }
+      ]
+    },
+    {
+      "image_id": 48,
+      "image_filename": "frame_000048.png",
+      "label_filename": "frame_000048.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 13.68,
+        "tilt": 7.83,
+        "dist": 1.082
+      },
+      "lighting_params": {
+        "brightness": 0.296,
+        "contrast": 0.964,
+        "noise_std": 0.0167,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.857,
+          "width": 3.24,
+          "length": 60.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.436,
+          "width": 3.03,
+          "length": 72.9
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.772,
+          "width": 3.63,
+          "length": 95.6
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.69,
+          "width": 2.77,
+          "length": 25.3
+        }
+      ]
+    },
+    {
+      "image_id": 49,
+      "image_filename": "frame_000049.png",
+      "label_filename": "frame_000049.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -15.94,
+        "tilt": 4.29,
+        "dist": 1.14
+      },
+      "lighting_params": {
+        "brightness": 0.627,
+        "contrast": 0.646,
+        "noise_std": 0.0119,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.842,
+          "width": 1.54,
+          "length": 34.0
+        }
+      ]
+    },
+    {
+      "image_id": 50,
+      "image_filename": "frame_000050.png",
+      "label_filename": "frame_000050.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -13.58,
+        "tilt": 4.18,
+        "dist": 1.141
+      },
+      "lighting_params": {
+        "brightness": 0.885,
+        "contrast": 0.916,
+        "noise_std": 0.0178,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.387,
+          "width": 2.31,
+          "length": 45.1
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.759,
+          "width": 3.86,
+          "length": 116.4
+        }
+      ]
+    },
+    {
+      "image_id": 51,
+      "image_filename": "frame_000051.png",
+      "label_filename": "frame_000051.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": -1.93,
+        "tilt": -15.5,
+        "dist": 0.888
+      },
+      "lighting_params": {
+        "brightness": 0.915,
+        "contrast": 1.132,
+        "noise_std": 0.0095,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 52,
+      "image_filename": "frame_000052.png",
+      "label_filename": "frame_000052.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -0.53,
+        "tilt": 17.55,
+        "dist": 1.086
+      },
+      "lighting_params": {
+        "brightness": 0.646,
+        "contrast": 0.603,
+        "noise_std": 0.0124,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 11,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.542,
+          "width": 1.81,
+          "length": 90.6
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.372,
+          "width": 2.93,
+          "length": 26.1
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.313,
+          "width": 2.31,
+          "length": 40.9
+        }
+      ]
+    },
+    {
+      "image_id": 53,
+      "image_filename": "frame_000053.png",
+      "label_filename": "frame_000053.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": 4.46,
+        "tilt": 19.9,
+        "dist": 1.01
+      },
+      "lighting_params": {
+        "brightness": 0.59,
+        "contrast": 0.794,
+        "noise_std": 0.007,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.529,
+          "width": 2.76,
+          "length": 74.0
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.509,
+          "width": 3.54,
+          "length": 92.2
+        }
+      ]
+    },
+    {
+      "image_id": 54,
+      "image_filename": "frame_000054.png",
+      "label_filename": "frame_000054.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 10.85,
+        "tilt": 6.32,
+        "dist": 1.156
+      },
+      "lighting_params": {
+        "brightness": 0.388,
+        "contrast": 1.282,
+        "noise_std": 0.0176,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.828,
+          "width": 2.98,
+          "length": 117.8
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.644,
+          "width": 2.79,
+          "length": 108.8
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.551,
+          "width": 3.04,
+          "length": 88.2
+        }
+      ]
+    },
+    {
+      "image_id": 55,
+      "image_filename": "frame_000055.png",
+      "label_filename": "frame_000055.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -34.16,
+        "tilt": 8.05,
+        "dist": 1.154
+      },
+      "lighting_params": {
+        "brightness": 0.347,
+        "contrast": 1.164,
+        "noise_std": 0.0129,
+        "blur_kernel": 0,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 56,
+      "image_filename": "frame_000056.png",
+      "label_filename": "frame_000056.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -32.39,
+        "tilt": 9.54,
+        "dist": 1.123
+      },
+      "lighting_params": {
+        "brightness": 0.289,
+        "contrast": 0.809,
+        "noise_std": 0.014,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.387,
+          "width": 3.42,
+          "length": 77.9
+        }
+      ]
+    },
+    {
+      "image_id": 57,
+      "image_filename": "frame_000057.png",
+      "label_filename": "frame_000057.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 41.93,
+        "tilt": 13.18,
+        "dist": 1.245
+      },
+      "lighting_params": {
+        "brightness": 0.583,
+        "contrast": 0.605,
+        "noise_std": 0.0176,
+        "blur_kernel": 0,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.324,
+          "width": 3.73,
+          "length": 39.7
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.788,
+          "width": 1.8,
+          "length": 115.4
+        }
+      ]
+    },
+    {
+      "image_id": 58,
+      "image_filename": "frame_000058.png",
+      "label_filename": "frame_000058.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": 0.1,
+        "tilt": -16.29,
+        "dist": 0.944
+      },
+      "lighting_params": {
+        "brightness": 0.426,
+        "contrast": 1.101,
+        "noise_std": 0.0074,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.815,
+          "width": 2.62,
+          "length": 83.9
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.354,
+          "width": 3.57,
+          "length": 26.0
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.82,
+          "width": 3.45,
+          "length": 91.5
+        }
+      ]
+    },
+    {
+      "image_id": 59,
+      "image_filename": "frame_000059.png",
+      "label_filename": "frame_000059.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 13.4,
+        "tilt": 2.95,
+        "dist": 1.191
+      },
+      "lighting_params": {
+        "brightness": 0.407,
+        "contrast": 1.346,
+        "noise_std": 0.0138,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.498,
+          "width": 3.32,
+          "length": 114.6
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.821,
+          "width": 1.55,
+          "length": 36.2
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.892,
+          "width": 3.09,
+          "length": 36.5
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.843,
+          "width": 3.89,
+          "length": 112.7
+        }
+      ]
+    },
+    {
+      "image_id": 60,
+      "image_filename": "frame_000060.png",
+      "label_filename": "frame_000060.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -11.95,
+        "tilt": 7.14,
+        "dist": 1.129
+      },
+      "lighting_params": {
+        "brightness": 0.536,
+        "contrast": 1.067,
+        "noise_std": 0.0173,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.889,
+          "width": 3.23,
+          "length": 40.2
+        }
+      ]
+    },
+    {
+      "image_id": 61,
+      "image_filename": "frame_000061.png",
+      "label_filename": "frame_000061.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 43.04,
+        "tilt": 17.47,
+        "dist": 1.228
+      },
+      "lighting_params": {
+        "brightness": 0.436,
+        "contrast": 1.367,
+        "noise_std": 0.0071,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.809,
+          "width": 3.77,
+          "length": 79.6
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.75,
+          "width": 3.1,
+          "length": 104.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.783,
+          "width": 3.15,
+          "length": 88.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.45,
+          "width": 2.35,
+          "length": 26.6
+        }
+      ]
+    },
+    {
+      "image_id": 62,
+      "image_filename": "frame_000062.png",
+      "label_filename": "frame_000062.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 43.55,
+        "tilt": 13.02,
+        "dist": 1.226
+      },
+      "lighting_params": {
+        "brightness": 0.45,
+        "contrast": 1.061,
+        "noise_std": 0.0122,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.587,
+          "width": 2.26,
+          "length": 76.8
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.758,
+          "width": 2.21,
+          "length": 77.1
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.638,
+          "width": 3.14,
+          "length": 53.3
+        }
+      ]
+    },
+    {
+      "image_id": 63,
+      "image_filename": "frame_000063.png",
+      "label_filename": "frame_000063.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -2.03,
+        "tilt": 20.53,
+        "dist": 0.906
+      },
+      "lighting_params": {
+        "brightness": 0.275,
+        "contrast": 0.961,
+        "noise_std": 0.0131,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.472,
+          "width": 2.43,
+          "length": 90.3
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.879,
+          "width": 1.52,
+          "length": 76.9
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.783,
+          "width": 2.17,
+          "length": 59.4
+        }
+      ]
+    },
+    {
+      "image_id": 64,
+      "image_filename": "frame_000064.png",
+      "label_filename": "frame_000064.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -16.96,
+        "tilt": 4.09,
+        "dist": 1.189
+      },
+      "lighting_params": {
+        "brightness": 0.558,
+        "contrast": 0.622,
+        "noise_std": 0.0242,
+        "blur_kernel": 0,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.457,
+          "width": 3.75,
+          "length": 54.2
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.776,
+          "width": 3.93,
+          "length": 59.6
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.769,
+          "width": 2.9,
+          "length": 116.6
+        }
+      ]
+    },
+    {
+      "image_id": 65,
+      "image_filename": "frame_000065.png",
+      "label_filename": "frame_000065.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 32.93,
+        "tilt": 11.43,
+        "dist": 1.101
+      },
+      "lighting_params": {
+        "brightness": 0.537,
+        "contrast": 0.952,
+        "noise_std": 0.006,
+        "blur_kernel": 1,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.423,
+          "width": 3.03,
+          "length": 55.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.545,
+          "width": 2.05,
+          "length": 40.3
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.661,
+          "width": 3.12,
+          "length": 50.1
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.384,
+          "width": 3.76,
+          "length": 26.6
+        }
+      ]
+    },
+    {
+      "image_id": 66,
+      "image_filename": "frame_000066.png",
+      "label_filename": "frame_000066.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 16.44,
+        "tilt": 6.35,
+        "dist": 1.026
+      },
+      "lighting_params": {
+        "brightness": 0.278,
+        "contrast": 0.998,
+        "noise_std": 0.0104,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.725,
+          "width": 3.43,
+          "length": 84.1
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.761,
+          "width": 3.66,
+          "length": 66.3
+        }
+      ]
+    },
+    {
+      "image_id": 67,
+      "image_filename": "frame_000067.png",
+      "label_filename": "frame_000067.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "high_angle",
+      "camera_params": {
+        "pan": -1.09,
+        "tilt": -14.56,
+        "dist": 0.847
+      },
+      "lighting_params": {
+        "brightness": 1.103,
+        "contrast": 0.871,
+        "noise_std": 0.0102,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.803,
+          "width": 2.54,
+          "length": 108.1
+        }
+      ]
+    },
+    {
+      "image_id": 68,
+      "image_filename": "frame_000068.png",
+      "label_filename": "frame_000068.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 1.66,
+        "tilt": -2.0,
+        "dist": 1.088
+      },
+      "lighting_params": {
+        "brightness": 1.132,
+        "contrast": 0.931,
+        "noise_std": 0.014,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 12,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.758,
+          "width": 3.93,
+          "length": 71.2
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.548,
+          "width": 3.12,
+          "length": 23.1
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.724,
+          "width": 3.78,
+          "length": 33.1
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.458,
+          "width": 2.48,
+          "length": 24.0
+        }
+      ]
+    },
+    {
+      "image_id": 69,
+      "image_filename": "frame_000069.png",
+      "label_filename": "frame_000069.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -34.55,
+        "tilt": 7.65,
+        "dist": 1.234
+      },
+      "lighting_params": {
+        "brightness": 0.498,
+        "contrast": 1.049,
+        "noise_std": 0.0068,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.762,
+          "width": 1.7,
+          "length": 55.8
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.584,
+          "width": 2.51,
+          "length": 21.1
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.56,
+          "width": 1.75,
+          "length": 35.1
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.303,
+          "width": 3.67,
+          "length": 100.7
+        }
+      ]
+    },
+    {
+      "image_id": 70,
+      "image_filename": "frame_000070.png",
+      "label_filename": "frame_000070.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 14.78,
+        "tilt": 3.77,
+        "dist": 1.02
+      },
+      "lighting_params": {
+        "brightness": 0.548,
+        "contrast": 1.051,
+        "noise_std": 0.0053,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.867,
+          "width": 3.96,
+          "length": 39.1
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.569,
+          "width": 3.34,
+          "length": 42.8
+        }
+      ]
+    },
+    {
+      "image_id": 71,
+      "image_filename": "frame_000071.png",
+      "label_filename": "frame_000071.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -31.27,
+        "tilt": 7.16,
+        "dist": 1.247
+      },
+      "lighting_params": {
+        "brightness": 0.679,
+        "contrast": 0.783,
+        "noise_std": 0.0113,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.712,
+          "width": 3.18,
+          "length": 21.8
+        }
+      ]
+    },
+    {
+      "image_id": 72,
+      "image_filename": "frame_000072.png",
+      "label_filename": "frame_000072.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -3.12,
+        "tilt": -1.72,
+        "dist": 0.959
+      },
+      "lighting_params": {
+        "brightness": 0.317,
+        "contrast": 1.028,
+        "noise_std": 0.0234,
+        "blur_kernel": 3,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.678,
+          "width": 2.11,
+          "length": 37.7
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.856,
+          "width": 3.72,
+          "length": 24.6
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.325,
+          "width": 3.67,
+          "length": 34.2
+        }
+      ]
+    },
+    {
+      "image_id": 73,
+      "image_filename": "frame_000073.png",
+      "label_filename": "frame_000073.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 40.84,
+        "tilt": 14.22,
+        "dist": 1.222
+      },
+      "lighting_params": {
+        "brightness": 0.348,
+        "contrast": 1.343,
+        "noise_std": 0.0059,
+        "blur_kernel": 0,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.838,
+          "width": 3.22,
+          "length": 103.2
+        }
+      ]
+    },
+    {
+      "image_id": 74,
+      "image_filename": "frame_000074.png",
+      "label_filename": "frame_000074.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 0.81,
+        "tilt": 2.07,
+        "dist": 1.031
+      },
+      "lighting_params": {
+        "brightness": 1.138,
+        "contrast": 1.126,
+        "noise_std": 0.0079,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 2,
+      "classes_present": [
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 75,
+      "image_filename": "frame_000075.png",
+      "label_filename": "frame_000075.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -10.12,
+        "tilt": 6.96,
+        "dist": 1.005
+      },
+      "lighting_params": {
+        "brightness": 0.967,
+        "contrast": 0.881,
+        "noise_std": 0.0094,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 13,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.731,
+          "width": 1.99,
+          "length": 61.3
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.795,
+          "width": 2.26,
+          "length": 79.5
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.83,
+          "width": 1.99,
+          "length": 45.4
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.711,
+          "width": 2.29,
+          "length": 95.0
+        }
+      ]
+    },
+    {
+      "image_id": 76,
+      "image_filename": "frame_000076.png",
+      "label_filename": "frame_000076.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -2.2,
+        "tilt": -1.01,
+        "dist": 0.979
+      },
+      "lighting_params": {
+        "brightness": 0.444,
+        "contrast": 1.08,
+        "noise_std": 0.0133,
+        "blur_kernel": 1,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 77,
+      "image_filename": "frame_000077.png",
+      "label_filename": "frame_000077.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 16.44,
+        "tilt": 5.4,
+        "dist": 1.027
+      },
+      "lighting_params": {
+        "brightness": 0.665,
+        "contrast": 0.687,
+        "noise_std": 0.0245,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 11,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.562,
+          "width": 1.86,
+          "length": 28.2
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.786,
+          "width": 3.59,
+          "length": 66.3
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.543,
+          "width": 3.34,
+          "length": 35.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.527,
+          "width": 3.76,
+          "length": 50.5
+        }
+      ]
+    },
+    {
+      "image_id": 78,
+      "image_filename": "frame_000078.png",
+      "label_filename": "frame_000078.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 28.98,
+        "tilt": 12.51,
+        "dist": 1.281
+      },
+      "lighting_params": {
+        "brightness": 0.972,
+        "contrast": 0.871,
+        "noise_std": 0.0146,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.605,
+          "width": 3.32,
+          "length": 85.1
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.718,
+          "width": 1.72,
+          "length": 95.8
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.452,
+          "width": 1.99,
+          "length": 68.1
+        }
+      ]
+    },
+    {
+      "image_id": 79,
+      "image_filename": "frame_000079.png",
+      "label_filename": "frame_000079.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -0.36,
+        "tilt": -0.98,
+        "dist": 0.944
+      },
+      "lighting_params": {
+        "brightness": 1.143,
+        "contrast": 1.1,
+        "noise_std": 0.0097,
+        "blur_kernel": 0,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.809,
+          "width": 3.01,
+          "length": 76.7
+        }
+      ]
+    },
+    {
+      "image_id": 80,
+      "image_filename": "frame_000080.png",
+      "label_filename": "frame_000080.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 18.1,
+        "tilt": 7.95,
+        "dist": 1.125
+      },
+      "lighting_params": {
+        "brightness": 0.548,
+        "contrast": 0.988,
+        "noise_std": 0.0221,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.467,
+          "width": 3.67,
+          "length": 23.2
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.559,
+          "width": 3.79,
+          "length": 87.9
+        }
+      ]
+    },
+    {
+      "image_id": 81,
+      "image_filename": "frame_000081.png",
+      "label_filename": "frame_000081.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 12.72,
+        "tilt": 6.02,
+        "dist": 1.034
+      },
+      "lighting_params": {
+        "brightness": 0.262,
+        "contrast": 0.991,
+        "noise_std": 0.01,
+        "blur_kernel": 1,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 3,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.83,
+          "width": 2.18,
+          "length": 70.8
+        }
+      ]
+    },
+    {
+      "image_id": 82,
+      "image_filename": "frame_000082.png",
+      "label_filename": "frame_000082.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 40.59,
+        "tilt": 14.93,
+        "dist": 1.347
+      },
+      "lighting_params": {
+        "brightness": 0.42,
+        "contrast": 1.285,
+        "noise_std": 0.0109,
+        "blur_kernel": 0,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.362,
+          "width": 2.19,
+          "length": 65.6
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.672,
+          "width": 2.54,
+          "length": 66.5
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.657,
+          "width": 2.99,
+          "length": 24.9
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.477,
+          "width": 1.51,
+          "length": 29.2
+        }
+      ]
+    },
+    {
+      "image_id": 83,
+      "image_filename": "frame_000083.png",
+      "label_filename": "frame_000083.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": 2.84,
+        "tilt": 18.14,
+        "dist": 0.9
+      },
+      "lighting_params": {
+        "brightness": 0.972,
+        "contrast": 0.951,
+        "noise_std": 0.0094,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 6,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.681,
+          "width": 3.58,
+          "length": 87.3
+        }
+      ]
+    },
+    {
+      "image_id": 84,
+      "image_filename": "frame_000084.png",
+      "label_filename": "frame_000084.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "side_left",
+      "camera_params": {
+        "pan": -26.72,
+        "tilt": 7.77,
+        "dist": 1.104
+      },
+      "lighting_params": {
+        "brightness": 0.28,
+        "contrast": 0.892,
+        "noise_std": 0.0062,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 0,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "paint_damage"
+      ],
+      "crack_shapes": []
+    },
+    {
+      "image_id": 85,
+      "image_filename": "frame_000085.png",
+      "label_filename": "frame_000085.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -1.2,
+        "tilt": 19.74,
+        "dist": 1.076
+      },
+      "lighting_params": {
+        "brightness": 0.986,
+        "contrast": 0.988,
+        "noise_std": 0.008,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 12,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.66,
+          "width": 2.62,
+          "length": 55.1
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.743,
+          "width": 3.77,
+          "length": 41.6
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.678,
+          "width": 3.04,
+          "length": 48.8
+        }
+      ]
+    },
+    {
+      "image_id": 86,
+      "image_filename": "frame_000086.png",
+      "label_filename": "frame_000086.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -0.7,
+        "tilt": 19.74,
+        "dist": 1.053
+      },
+      "lighting_params": {
+        "brightness": 0.348,
+        "contrast": 1.218,
+        "noise_std": 0.012,
+        "blur_kernel": 1,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 5,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.315,
+          "width": 1.72,
+          "length": 27.7
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.45,
+          "width": 2.25,
+          "length": 75.4
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.827,
+          "width": 3.79,
+          "length": 112.9
+        }
+      ]
+    },
+    {
+      "image_id": 87,
+      "image_filename": "frame_000087.png",
+      "label_filename": "frame_000087.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 11.11,
+        "tilt": 4.19,
+        "dist": 1.059
+      },
+      "lighting_params": {
+        "brightness": 0.574,
+        "contrast": 1.259,
+        "noise_std": 0.0206,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.878,
+          "width": 1.58,
+          "length": 29.2
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.681,
+          "width": 2.71,
+          "length": 21.2
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.306,
+          "width": 3.02,
+          "length": 27.8
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.446,
+          "width": 2.61,
+          "length": 90.9
+        }
+      ]
+    },
+    {
+      "image_id": 88,
+      "image_filename": "frame_000088.png",
+      "label_filename": "frame_000088.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": 2.78,
+        "tilt": -1.22,
+        "dist": 0.96
+      },
+      "lighting_params": {
+        "brightness": 0.542,
+        "contrast": 0.731,
+        "noise_std": 0.0164,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 3,
+          "jaggedness": 0.541,
+          "width": 2.3,
+          "length": 79.4
+        }
+      ]
+    },
+    {
+      "image_id": 89,
+      "image_filename": "frame_000089.png",
+      "label_filename": "frame_000089.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 43.03,
+        "tilt": 16.88,
+        "dist": 1.351
+      },
+      "lighting_params": {
+        "brightness": 0.583,
+        "contrast": 0.604,
+        "noise_std": 0.0054,
+        "blur_kernel": 0,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.369,
+          "width": 1.65,
+          "length": 51.1
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.601,
+          "width": 3.68,
+          "length": 54.0
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.676,
+          "width": 1.61,
+          "length": 31.9
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.643,
+          "width": 3.24,
+          "length": 36.6
+        }
+      ]
+    },
+    {
+      "image_id": 90,
+      "image_filename": "frame_000090.png",
+      "label_filename": "frame_000090.txt",
+      "lighting_mode": "shadowed",
+      "camera_angle": "side_right",
+      "camera_params": {
+        "pan": 30.07,
+        "tilt": 7.67,
+        "dist": 1.092
+      },
+      "lighting_params": {
+        "brightness": 0.303,
+        "contrast": 1.03,
+        "noise_std": 0.0208,
+        "blur_kernel": 0,
+        "shadow": 0.8
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 0,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.704,
+          "width": 3.47,
+          "length": 94.0
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.66,
+          "width": 3.92,
+          "length": 25.3
+        }
+      ]
+    },
+    {
+      "image_id": 91,
+      "image_filename": "frame_000091.png",
+      "label_filename": "frame_000091.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -15.06,
+        "tilt": 3.0,
+        "dist": 1.149
+      },
+      "lighting_params": {
+        "brightness": 0.511,
+        "contrast": 1.143,
+        "noise_std": 0.0188,
+        "blur_kernel": 0,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 5,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.335,
+          "width": 3.77,
+          "length": 79.3
+        }
+      ]
+    },
+    {
+      "image_id": 92,
+      "image_filename": "frame_000092.png",
+      "label_filename": "frame_000092.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -1.05,
+        "tilt": 22.59,
+        "dist": 0.907
+      },
+      "lighting_params": {
+        "brightness": 0.636,
+        "contrast": 0.804,
+        "noise_std": 0.0213,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 7,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.665,
+          "width": 3.08,
+          "length": 49.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.525,
+          "width": 3.26,
+          "length": 89.8
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.741,
+          "width": 3.52,
+          "length": 96.1
+        }
+      ]
+    },
+    {
+      "image_id": 93,
+      "image_filename": "frame_000093.png",
+      "label_filename": "frame_000093.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 11.75,
+        "tilt": 3.87,
+        "dist": 1.034
+      },
+      "lighting_params": {
+        "brightness": 0.982,
+        "contrast": 0.95,
+        "noise_std": 0.0159,
+        "blur_kernel": 1,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 4,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.474,
+          "width": 3.92,
+          "length": 31.1
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.362,
+          "width": 3.11,
+          "length": 43.4
+        }
+      ]
+    },
+    {
+      "image_id": 94,
+      "image_filename": "frame_000094.png",
+      "label_filename": "frame_000094.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_center",
+      "camera_params": {
+        "pan": -0.68,
+        "tilt": 1.61,
+        "dist": 1.079
+      },
+      "lighting_params": {
+        "brightness": 0.646,
+        "contrast": 0.698,
+        "noise_std": 0.0092,
+        "blur_kernel": 0,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 2,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 11,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 5,
+          "jaggedness": 0.849,
+          "width": 2.44,
+          "length": 82.1
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.532,
+          "width": 1.82,
+          "length": 26.4
+        }
+      ]
+    },
+    {
+      "image_id": 95,
+      "image_filename": "frame_000095.png",
+      "label_filename": "frame_000095.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": -3.21,
+        "tilt": 19.21,
+        "dist": 1.05
+      },
+      "lighting_params": {
+        "brightness": 0.591,
+        "contrast": 0.712,
+        "noise_std": 0.0167,
+        "blur_kernel": 1,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 3
+      },
+      "num_annotations": 10,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 4,
+          "jaggedness": 0.589,
+          "width": 2.74,
+          "length": 73.0
+        },
+        {
+          "num_segments": 6,
+          "jaggedness": 0.374,
+          "width": 2.29,
+          "length": 85.6
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.317,
+          "width": 3.4,
+          "length": 85.2
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.464,
+          "width": 2.2,
+          "length": 33.0
+        }
+      ]
+    },
+    {
+      "image_id": 96,
+      "image_filename": "frame_000096.png",
+      "label_filename": "frame_000096.txt",
+      "lighting_mode": "dawn",
+      "camera_angle": "corner_view",
+      "camera_params": {
+        "pan": 47.05,
+        "tilt": 14.92,
+        "dist": 1.335
+      },
+      "lighting_params": {
+        "brightness": 0.492,
+        "contrast": 1.252,
+        "noise_std": 0.0078,
+        "blur_kernel": 3,
+        "shadow": 0.4
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 2,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.882,
+          "width": 1.97,
+          "length": 115.1
+        }
+      ]
+    },
+    {
+      "image_id": 97,
+      "image_filename": "frame_000097.png",
+      "label_filename": "frame_000097.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_left",
+      "camera_params": {
+        "pan": -10.47,
+        "tilt": 4.09,
+        "dist": 1.198
+      },
+      "lighting_params": {
+        "brightness": 0.593,
+        "contrast": 0.705,
+        "noise_std": 0.0073,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 7,
+          "jaggedness": 0.746,
+          "width": 3.99,
+          "length": 112.0
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.323,
+          "width": 2.01,
+          "length": 102.4
+        },
+        {
+          "num_segments": 3,
+          "jaggedness": 0.878,
+          "width": 3.95,
+          "length": 103.9
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.677,
+          "width": 2.84,
+          "length": 42.0
+        }
+      ]
+    },
+    {
+      "image_id": 98,
+      "image_filename": "frame_000098.png",
+      "label_filename": "frame_000098.txt",
+      "lighting_mode": "dusk",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 14.95,
+        "tilt": 3.65,
+        "dist": 1.085
+      },
+      "lighting_params": {
+        "brightness": 0.36,
+        "contrast": 1.224,
+        "noise_std": 0.0071,
+        "blur_kernel": 3,
+        "shadow": 0.5
+      },
+      "defect_params": {
+        "num_cracks": 4,
+        "num_corrosion_spots": 3,
+        "num_paint_damage_areas": 1
+      },
+      "num_annotations": 8,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 8,
+          "jaggedness": 0.561,
+          "width": 2.43,
+          "length": 74.5
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.439,
+          "width": 3.71,
+          "length": 34.2
+        },
+        {
+          "num_segments": 8,
+          "jaggedness": 0.795,
+          "width": 3.58,
+          "length": 66.7
+        },
+        {
+          "num_segments": 5,
+          "jaggedness": 0.638,
+          "width": 3.19,
+          "length": 110.8
+        }
+      ]
+    },
+    {
+      "image_id": 99,
+      "image_filename": "frame_000099.png",
+      "label_filename": "frame_000099.txt",
+      "lighting_mode": "bright",
+      "camera_angle": "low_angle",
+      "camera_params": {
+        "pan": 3.66,
+        "tilt": 21.58,
+        "dist": 1.065
+      },
+      "lighting_params": {
+        "brightness": 0.871,
+        "contrast": 1.053,
+        "noise_std": 0.0064,
+        "blur_kernel": 3,
+        "shadow": 0.0
+      },
+      "defect_params": {
+        "num_cracks": 1,
+        "num_corrosion_spots": 1,
+        "num_paint_damage_areas": 2
+      },
+      "num_annotations": 4,
+      "classes_present": [
+        "corrosion",
+        "crack",
+        "paint_damage"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.372,
+          "width": 2.79,
+          "length": 23.4
+        }
+      ]
+    },
+    {
+      "image_id": 100,
+      "image_filename": "frame_000100.png",
+      "label_filename": "frame_000100.txt",
+      "lighting_mode": "overcast",
+      "camera_angle": "front_right",
+      "camera_params": {
+        "pan": 12.29,
+        "tilt": 5.58,
+        "dist": 1.127
+      },
+      "lighting_params": {
+        "brightness": 0.516,
+        "contrast": 0.601,
+        "noise_std": 0.0102,
+        "blur_kernel": 3,
+        "shadow": 0.3
+      },
+      "defect_params": {
+        "num_cracks": 3,
+        "num_corrosion_spots": 6,
+        "num_paint_damage_areas": 0
+      },
+      "num_annotations": 9,
+      "classes_present": [
+        "corrosion",
+        "crack"
+      ],
+      "crack_shapes": [
+        {
+          "num_segments": 6,
+          "jaggedness": 0.578,
+          "width": 2.35,
+          "length": 55.2
+        },
+        {
+          "num_segments": 7,
+          "jaggedness": 0.499,
+          "width": 2.39,
+          "length": 72.4
+        },
+        {
+          "num_segments": 4,
+          "jaggedness": 0.48,
+          "width": 3.97,
+          "length": 42.7
+        }
+      ]
+    }
+  ],
+  "class_counts": {
+    "crack": 228,
+    "corrosion": 287,
+    "paint_damage": 173
+  },
+  "total_annotations": 688
+}
