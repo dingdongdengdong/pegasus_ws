@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools<80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pegasus_ai"
+version = "0.1.0"
+description = "AI inference node for Pegasus drone inspection"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Pegasus Team", email = "user@pegasus.local"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "ultralytics>=8.1",
+    "onnx>=1.15",
+    "onnxruntime>=1.16",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.1.0", "mypy>=1.7"]
+jetson = ["tensorrt>=8.6", "pycuda>=2023.1"]
+
+[project.scripts]
+inference_node = "pegasus_ai.inference_node:main"
+mock_camera_node = "pegasus_ai.mock_camera_node:main"
+test_publisher = "pegasus_ai.test_publisher:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pegasus_ai*"]
+exclude = ["test*"]

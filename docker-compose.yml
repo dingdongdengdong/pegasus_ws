@@ -1,0 +1,62 @@
+version: "3.8"
+
+services:
+  ros2:
+    image: osrf/ros:humble-desktop
+    container_name: pegasus-ros2
+    build:
+      context: .
+      dockerfile: Dockerfile.ros2
+    volumes:
+      - ./ros2_ws:/workspace/ros2_ws
+      - ./scripts:/workspace/scripts
+      - ./tests:/workspace/tests
+      - ./dataset:/workspace/dataset
+    environment:
+      - DISPLAY=${DISPLAY:-}
+      - ROS_DOMAIN_ID=42
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    network_mode: host
+    stdin_open: true
+    tty: true
+    command: >
+      bash -c "
+        source /opt/ros/humble/setup.bash &&
+        cd /workspace/ros2_ws &&
+        colcon build --symlink-install &&
+        source install/setup.bash &&
+        exec bash
+      "
+
+  isaac-sim:
+    image: nvcr.io/nvidia/isaac-sim:4.5.0
+    container_name: pegasus-isaac-sim
+    runtime: nvidia
+    environment:
+      - ACCEPT_EULA=Y
+      - DISPLAY=${DISPLAY:-}
+      - ROS_DOMAIN_ID=42
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/workspace/ros2_ws/fastdds.xml
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ~/.Xauthority:/root/.Xauthority:rw
+      - ./scripts:/workspace/scripts
+      - ./dataset:/workspace/dataset
+    network_mode: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+    command: >
+      bash -c "
+        /isaac-sim/runheadless.native.sh --/isaac/ros2_bridge:=True &
+        sleep 30 &&
+        echo 'Isaac Sim ROS2 bridge running' &&
+        exec bash
+      "

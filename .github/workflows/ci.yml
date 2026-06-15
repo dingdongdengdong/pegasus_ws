@@ -1,0 +1,54 @@
+name: Pegasus AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy pre-commit
+      - name: Run pre-commit hooks
+        run: SKIP=ament_copyright,ament_flake8,ament_pep257 pre-commit run -a --show-diff-on-failure
+
+  contract-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ros-humble-ros-base python3-colcon-common-extensions
+      - name: Install Python deps
+        run: |
+          pip install numpy opencv-python pyyaml pytest ultralytics onnx onnxruntime
+      - name: Build ROS2 workspace
+        run: |
+          . /opt/ros/humble/setup.bash
+          cd ros2_ws && colcon build --symlink-install
+      - name: Run contract tests
+        run: |
+          . /opt/ros/humble/setup.bash
+          . /workspaces/pegasus_ws/ros2_ws/install/setup.bash
+          cd /workspaces/pegasus_ws
+          python -m pytest tests/contracts/ -v
+
+  isaac-sim-bridge:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate bridge script syntax
+        run: python -c "import ast; ast.parse(open('scripts/isaac_sim_ros2_bridge_test.py').read()); print('Syntax OK')"

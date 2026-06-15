@@ -1,0 +1,1 @@
+/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/rosidl_generator_py/pegasus_msgs/__init__.py

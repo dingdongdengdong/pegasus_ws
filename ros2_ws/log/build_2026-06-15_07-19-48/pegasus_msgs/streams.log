@@ -1,0 +1,302 @@
+[0.011s] Invoking command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs
+[0.023s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.146s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.163s] -- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[0.166s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.172s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.208s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.237s] -- Found builtin_interfaces: 1.2.2 (/opt/ros/humble/share/builtin_interfaces/cmake)
+[0.248s] -- Found geometry_msgs: 4.9.1 (/opt/ros/humble/share/geometry_msgs/cmake)
+[0.272s] -- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)
+[0.677s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[1.026s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.493s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.519s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[1.521s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[1.554s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[1.554s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[1.554s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[1.555s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[1.571s] -- Found PythonExtra: .so  
+[1.787s] -- Configuring done
+[1.845s] -- Generating done
+[1.860s] -- Build files have been written to: /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs
+[1.865s] Invoked command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs
+[1.868s] Invoking command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs -- -j16 -l16
+[1.923s] [  1%] Generating C code for ROS interfaces
+[1.935s] [  4%] Generating Rust code for ROS interfaces
+[1.935s] [  4%] Generating C++ code for ROS interfaces
+[1.948s] [  4%] Built target ament_cmake_python_symlink_pegasus_msgs
+[2.173s] running egg_info
+[2.191s] creating pegasus_msgs.egg-info
+[2.192s] writing pegasus_msgs.egg-info/PKG-INFO
+[2.192s] writing dependency_links to pegasus_msgs.egg-info/dependency_links.txt
+[2.192s] writing top-level names to pegasus_msgs.egg-info/top_level.txt
+[2.198s] /usr/lib/python3/dist-packages/pbr/git.py:28: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[2.198s]   import pkg_resources
+[2.291s] writing manifest file 'pegasus_msgs.egg-info/SOURCES.txt'
+[2.352s] reading manifest file 'pegasus_msgs.egg-info/SOURCES.txt'
+[2.353s] writing manifest file 'pegasus_msgs.egg-info/SOURCES.txt'
+[2.388s] [  4%] Built target ament_cmake_python_build_pegasus_msgs_egg
+[2.793s] [  4%] Built target pegasus_msgs__rs
+[2.945s] [  4%] Built target pegasus_msgs__cpp
+[2.961s] [  6%] Generating C++ type support for eProsima Fast-RTPS
+[2.965s] [  9%] Generating C++ introspection for ROS interfaces
+[2.965s] [  9%] Generating C++ type support dispatch for ROS interfaces
+[2.992s] [ 10%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_c.dir/rosidl_generator_c/pegasus_msgs/msg/detail/defect_detection__functions.c.o
+[2.993s] [ 14%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_c.dir/rosidl_generator_c/pegasus_msgs/msg/detail/inspection_result__functions.c.o
+[2.993s] [ 14%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_c.dir/rosidl_generator_c/pegasus_msgs/msg/detail/defect_array__functions.c.o
+[2.994s] [ 15%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_c.dir/rosidl_generator_c/pegasus_msgs/msg/detail/zone_info__functions.c.o
+[2.994s] [ 17%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_c.dir/rosidl_generator_c/pegasus_msgs/msg/detail/node_health__functions.c.o
+[3.069s] [ 18%] Linking C shared library libpegasus_msgs__rosidl_generator_c.so
+[3.117s] [ 18%] Built target pegasus_msgs__rosidl_generator_c
+[3.131s] [ 20%] Generating C introspection for ROS interfaces
+[3.134s] [ 21%] Generating C type support dispatch for ROS interfaces
+[3.139s] [ 23%] Generating C type support for eProsima Fast-RTPS
+[3.888s] [ 25%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/pegasus_msgs/msg/defect_detection__type_support.cpp.o
+[3.889s] [ 26%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/pegasus_msgs/msg/inspection_result__type_support.cpp.o
+[3.889s] [ 28%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/pegasus_msgs/msg/defect_array__type_support.cpp.o
+[3.896s] [ 29%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/pegasus_msgs/msg/zone_info__type_support.cpp.o
+[3.899s] [ 31%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/pegasus_msgs/msg/node_health__type_support.cpp.o
+[3.929s] [ 32%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/defect_detection__type_support.cpp.o
+[3.931s] [ 35%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/inspection_result__type_support.cpp.o
+[3.931s] [ 35%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/defect_array__type_support.cpp.o
+[3.931s] [ 37%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/node_health__type_support.cpp.o
+[3.931s] [ 39%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/zone_info__type_support.cpp.o
+[4.148s] [ 40%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/pegasus_msgs/msg/detail/dds_fastrtps/defect_detection__type_support.cpp.o
+[4.148s] [ 42%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/pegasus_msgs/msg/detail/dds_fastrtps/inspection_result__type_support.cpp.o
+[4.150s] [ 43%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/pegasus_msgs/msg/detail/dds_fastrtps/defect_array__type_support.cpp.o
+[4.339s] [ 45%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/pegasus_msgs/msg/defect_detection__type_support.cpp.o
+[4.441s] [ 46%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/pegasus_msgs/msg/defect_array__type_support.cpp.o
+[4.614s] [ 48%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/pegasus_msgs/msg/inspection_result__type_support.cpp.o
+[4.727s] [ 50%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/pegasus_msgs/msg/zone_info__type_support.cpp.o
+[4.736s] [ 51%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/pegasus_msgs/msg/node_health__type_support.cpp.o
+[4.818s] [ 53%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/pegasus_msgs/msg/detail/dds_fastrtps/zone_info__type_support.cpp.o
+[4.824s] [ 54%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/pegasus_msgs/msg/detail/dds_fastrtps/node_health__type_support.cpp.o
+[4.824s] [ 56%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/defect_detection__type_support.c.o
+[4.842s] [ 57%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/defect_array__type_support.c.o
+[4.852s] [ 59%] Linking CXX shared library libpegasus_msgs__rosidl_typesupport_c.so
+[5.012s] [ 62%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/inspection_result__type_support.c.o
+[5.012s] [ 62%] Linking CXX shared library libpegasus_msgs__rosidl_typesupport_cpp.so
+[5.027s] [ 64%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/node_health__type_support.c.o
+[5.034s] [ 65%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/pegasus_msgs/msg/detail/defect_detection__type_support_c.cpp.o
+[5.034s] [ 67%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/zone_info__type_support.c.o
+[5.038s] [ 67%] Built target pegasus_msgs__rosidl_typesupport_c
+[5.053s] [ 68%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/pegasus_msgs/msg/detail/defect_array__type_support_c.cpp.o
+[5.142s] [ 68%] Built target pegasus_msgs__rosidl_typesupport_cpp
+[5.151s] [ 70%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/pegasus_msgs/msg/detail/zone_info__type_support_c.cpp.o
+[5.153s] [ 71%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/pegasus_msgs/msg/detail/inspection_result__type_support_c.cpp.o
+[5.213s] [ 73%] Building CXX object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/pegasus_msgs/msg/detail/node_health__type_support_c.cpp.o
+[5.255s] [ 75%] Linking C shared library libpegasus_msgs__rosidl_typesupport_introspection_c.so
+[5.366s] [ 75%] Built target pegasus_msgs__rosidl_typesupport_introspection_c
+[5.446s] [ 76%] Linking CXX shared library libpegasus_msgs__rosidl_typesupport_introspection_cpp.so
+[5.589s] [ 76%] Built target pegasus_msgs__rosidl_typesupport_introspection_cpp
+[5.782s] [ 78%] Linking CXX shared library libpegasus_msgs__rosidl_typesupport_fastrtps_c.so
+[5.794s] [ 79%] Linking CXX shared library libpegasus_msgs__rosidl_typesupport_fastrtps_cpp.so
+[5.886s] [ 79%] Built target pegasus_msgs__rosidl_typesupport_fastrtps_c
+[5.888s] [ 79%] Built target pegasus_msgs__rosidl_typesupport_fastrtps_cpp
+[5.922s] [ 79%] Built target pegasus_msgs
+[5.954s] [ 81%] Generating Python code for ROS interfaces
+[7.723s] [ 81%] Built target pegasus_msgs__py
+[7.757s] [ 87%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_py.dir/rosidl_generator_py/pegasus_msgs/msg/_defect_detection_s.c.o
+[7.757s] [ 87%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_py.dir/rosidl_generator_py/pegasus_msgs/msg/_inspection_result_s.c.o
+[7.757s] [ 87%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_py.dir/rosidl_generator_py/pegasus_msgs/msg/_node_health_s.c.o
+[7.757s] [ 87%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_py.dir/rosidl_generator_py/pegasus_msgs/msg/_zone_info_s.c.o
+[7.761s] [ 89%] Building C object CMakeFiles/pegasus_msgs__rosidl_generator_py.dir/rosidl_generator_py/pegasus_msgs/msg/_defect_array_s.c.o
+[7.908s] [ 90%] Linking C shared library rosidl_generator_py/pegasus_msgs/libpegasus_msgs__rosidl_generator_py.so
+[7.969s] [ 90%] Built target pegasus_msgs__rosidl_generator_py
+[7.992s] [ 92%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[7.996s] [ 93%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_c.c.o
+[7.998s] [ 95%] Building C object CMakeFiles/pegasus_msgs__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_introspection_c.c.o
+[8.124s] [ 96%] Linking C shared library rosidl_generator_py/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[8.127s] [ 98%] Linking C shared library rosidl_generator_py/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[8.132s] [100%] Linking C shared library rosidl_generator_py/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[8.183s] [100%] Built target pegasus_msgs__rosidl_typesupport_introspection_c__pyext
+[8.190s] [100%] Built target pegasus_msgs__rosidl_typesupport_fastrtps_c__pyext
+[8.198s] [100%] Built target pegasus_msgs__rosidl_typesupport_c__pyext
+[8.212s] Invoked command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs -- -j16 -l16
+[8.223s] Invoking command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs
+[8.231s] -- Install configuration: ""
+[8.231s] -- Execute custom install script
+[8.231s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/ament_index/resource_index/rosidl_interfaces/pegasus_msgs
+[8.241s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/defect_array.h
+[8.250s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/defect_detection.h
+[8.259s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__functions.h
+[8.268s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__struct.h
+[8.278s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__type_support.h
+[8.286s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__functions.h
+[8.295s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__struct.h
+[8.304s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__type_support.h
+[8.313s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__functions.h
+[8.321s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__struct.h
+[8.331s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__type_support.h
+[8.340s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__functions.h
+[8.349s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__struct.h
+[8.358s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__type_support.h
+[8.367s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__functions.h
+[8.377s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__struct.h
+[8.393s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__type_support.h
+[8.402s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/inspection_result.h
+[8.411s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/node_health.h
+[8.421s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/rosidl_generator_c__visibility_control.h
+[8.437s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/zone_info.h
+[8.453s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/library_path.sh
+[8.463s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/library_path.dsv
+[8.473s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__rosidl_typesupport_fastrtps_c.h
+[8.483s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__rosidl_typesupport_fastrtps_c.h
+[8.492s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__rosidl_typesupport_fastrtps_c.h
+[8.501s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__rosidl_typesupport_fastrtps_c.h
+[8.511s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__rosidl_typesupport_fastrtps_c.h
+[8.520s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[8.530s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__rosidl_typesupport_introspection_c.h
+[8.540s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__rosidl_typesupport_introspection_c.h
+[8.550s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__rosidl_typesupport_introspection_c.h
+[8.560s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__rosidl_typesupport_introspection_c.h
+[8.569s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__rosidl_typesupport_introspection_c.h
+[8.579s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[8.589s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/defect_array.hpp
+[8.599s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/defect_detection.hpp
+[8.608s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__builder.hpp
+[8.618s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__struct.hpp
+[8.628s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__traits.hpp
+[8.637s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__type_support.hpp
+[8.646s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__builder.hpp
+[8.656s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__struct.hpp
+[8.665s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__traits.hpp
+[8.675s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__type_support.hpp
+[8.684s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__builder.hpp
+[8.694s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__struct.hpp
+[8.703s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__traits.hpp
+[8.713s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__type_support.hpp
+[8.722s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__builder.hpp
+[8.738s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__struct.hpp
+[8.754s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__traits.hpp
+[8.771s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__type_support.hpp
+[8.782s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__builder.hpp
+[8.794s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__struct.hpp
+[8.805s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__traits.hpp
+[8.817s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__type_support.hpp
+[8.832s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/inspection_result.hpp
+[8.848s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/node_health.hpp
+[8.864s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[8.876s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/zone_info.hpp
+[8.889s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__rosidl_typesupport_fastrtps_cpp.hpp
+[8.900s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__rosidl_typesupport_fastrtps_cpp.hpp
+[8.912s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__rosidl_typesupport_fastrtps_cpp.hpp
+[8.923s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__rosidl_typesupport_fastrtps_cpp.hpp
+[8.933s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__rosidl_typesupport_fastrtps_cpp.hpp
+[8.943s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[8.953s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_array__rosidl_typesupport_introspection_cpp.hpp
+[8.962s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/defect_detection__rosidl_typesupport_introspection_cpp.hpp
+[8.972s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/inspection_result__rosidl_typesupport_introspection_cpp.hpp
+[8.981s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/node_health__rosidl_typesupport_introspection_cpp.hpp
+[8.990s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/include/pegasus_msgs/pegasus_msgs/msg/detail/zone_info__rosidl_typesupport_introspection_cpp.hpp
+[9.000s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/pythonpath.sh
+[9.009s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/pythonpath.dsv
+[9.026s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs-0.1.0-py3.10.egg-info/PKG-INFO
+[9.039s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs-0.1.0-py3.10.egg-info/SOURCES.txt
+[9.051s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs-0.1.0-py3.10.egg-info/dependency_links.txt
+[9.064s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs-0.1.0-py3.10.egg-info/top_level.txt
+[9.078s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/__init__.py
+[9.088s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_c.c
+[9.097s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[9.106s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/_pegasus_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[9.116s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/libpegasus_msgs__rosidl_generator_py.so
+[9.125s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/__init__.py
+[9.135s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_array.py
+[9.144s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_array_s.c
+[9.154s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_detection.py
+[9.170s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_detection_s.c
+[9.183s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_inspection_result.py
+[9.195s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_inspection_result_s.c
+[9.205s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_node_health.py
+[9.214s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_node_health_s.c
+[9.224s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_zone_info.py
+[9.234s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_zone_info_s.c
+[9.243s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[9.252s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[9.262s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[9.272s] -- Up-to-date symlink: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[9.272s] -- Up-to-date symlink: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[9.273s] -- Up-to-date symlink: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/pegasus_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[9.273s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/ament_index/resource_index/rust_packages/pegasus_msgs
+[9.283s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/rust/Cargo.toml
+[9.292s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/rust/build.rs
+[9.302s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/rust/src/lib.rs
+[9.311s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/rust/src/msg.rs
+[9.320s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/rust/src/msg/rmw.rs
+[9.330s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/DefectDetection.idl
+[9.339s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/DefectArray.idl
+[9.349s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/InspectionResult.idl
+[9.358s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/ZoneInfo.idl
+[9.368s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/NodeHealth.idl
+[9.377s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/DefectDetection.msg
+[9.386s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/DefectArray.msg
+[9.396s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/InspectionResult.msg
+[9.405s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/ZoneInfo.msg
+[9.415s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/msg/NodeHealth.msg
+[9.425s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/ament_index/resource_index/package_run_dependencies/pegasus_msgs
+[9.434s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/ament_index/resource_index/parent_prefix_path/pegasus_msgs
+[9.444s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/ament_prefix_path.sh
+[9.453s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/ament_prefix_path.dsv
+[9.463s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/path.sh
+[9.472s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/environment/path.dsv
+[9.481s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/local_setup.bash
+[9.491s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/local_setup.sh
+[9.500s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/local_setup.zsh
+[9.510s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/local_setup.dsv
+[9.519s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/package.dsv
+[9.529s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/ament_index/resource_index/packages/pegasus_msgs
+[9.538s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/rosidl_cmake-extras.cmake
+[9.548s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[9.557s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[9.573s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[9.586s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[9.599s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[9.608s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[9.618s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgsConfig.cmake
+[9.627s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgsConfig-version.cmake
+[9.637s] -- Symlinking: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/package.xml
+[9.646s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_generator_c.so
+[9.648s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_generator_c.so" to ""
+[9.649s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_fastrtps_c.so
+[9.650s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[9.650s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_introspection_c.so
+[9.651s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_introspection_c.so" to ""
+[9.651s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_c.so
+[9.652s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_c.so" to ""
+[9.652s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_fastrtps_cpp.so
+[9.653s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[9.653s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_introspection_cpp.so
+[9.655s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[9.655s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_cpp.so
+[9.656s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_typesupport_cpp.so" to ""
+[9.690s] Listing '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs'...
+[9.690s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/__init__.py'...
+[9.691s] Listing '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg'...
+[9.691s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/__init__.py'...
+[9.691s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_array.py'...
+[9.694s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_defect_detection.py'...
+[9.696s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_inspection_result.py'...
+[9.698s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_node_health.py'...
+[9.700s] Compiling '/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/local/lib/python3.10/dist-packages/pegasus_msgs/msg/_zone_info.py'...
+[9.707s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_generator_py.so
+[9.709s] -- Set runtime path of "/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/lib/libpegasus_msgs__rosidl_generator_py.so" to ""
+[9.709s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_generator_cExport.cmake
+[9.709s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_generator_cExport-noconfig.cmake
+[9.709s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[9.710s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[9.710s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_introspection_cExport.cmake
+[9.711s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[9.711s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_cExport.cmake
+[9.712s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[9.712s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_generator_cppExport.cmake
+[9.713s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[9.713s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[9.713s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[9.714s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[9.714s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_cppExport.cmake
+[9.715s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/pegasus_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[9.715s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_generator_pyExport.cmake
+[9.716s] -- Installing: /workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs/share/pegasus_msgs/cmake/export_pegasus_msgs__rosidl_generator_pyExport-noconfig.cmake
+[9.721s] Invoked command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs

@@ -1,0 +1,1 @@
+/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/rosidl_generator_rs/pegasus_msgs/rust/src/msg.rs
