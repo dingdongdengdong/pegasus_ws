@@ -712,9 +712,8 @@ class DefectInferenceNode(Node):
         health = NodeHealth()
         health.header.stamp = self.get_clock().now().to_msg()
         health.node_name = "defect_inference"
-        health.device_id = "jetson_orin_nano_super"
-        elapsed = time.time() - self.start_time
-        health.uptime_sec = float(elapsed)
+        health.device_id = "desktop_rtx4060"
+        health.status = "healthy"
 
         if self.latencies:
             health.fps = 1000.0 / (sum(self.latencies) / len(self.latencies))
@@ -730,7 +729,11 @@ class DefectInferenceNode(Node):
         # GPU/CPU stats (simplified - would use tegrastats in production)
         health.gpu_util_percent = 0.0
         health.gpu_mem_used_mb = 0.0
-        health.gpu_mem_total_mb = 8192  # Orin Nano Super
+        health.gpu_mem_total_mb = 12288.0  # RTX 4060 Ti 12GB
+        health.cpu_util_percent = 0.0
+        health.cpu_mem_used_mb = 0.0
+        health.cpu_mem_total_mb = 0.0
+        health.temperature_c = 0.0
         health.cpu_util_percent = 0.0
         health.cpu_mem_used_mb = 0.0
         health.cpu_mem_total_mb = 0.0

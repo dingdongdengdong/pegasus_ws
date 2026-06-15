@@ -17,7 +17,7 @@ inference_node:
     classes: ["crack", "corrosion", "paint_damage"]
 
     # ROS2 topics
-    input_image_topic: "/pegasus/inspection_camera/color/image_raw"
+    input_image_topic: "/pegasus0/inspection_camera/color/image_raw"
     output_detections_topic: "/pegasus/ai/defect_detections"
     output_defect_array_topic: "/pegasus/ai/defect_array"
     output_json_topic: "/pegasus/ai/defect_json"
