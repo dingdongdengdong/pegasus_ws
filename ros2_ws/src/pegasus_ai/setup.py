@@ -24,6 +24,7 @@ setup(
             "mock_camera_node = pegasus_ai.mock_camera_node:main",
             "test_publisher = pegasus_ai.test_publisher:main",
             "isaac_sim_listener = pegasus_ai.isaac_sim_listener:main",
+            "vslam_nav2_mock = pegasus_ai.vslam_nav2_mock:main",
         ],
     },
 )

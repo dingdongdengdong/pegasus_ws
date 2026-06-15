@@ -1,1 +1,0 @@
-/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/ament_cmake_core/pegasus_msgsConfig-version.cmake

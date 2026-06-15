@@ -1,2 +1,0 @@
-Invoking command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs
-Invoked command in '/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/pegasus_ws/ros2_ws/install/pegasus_msgs

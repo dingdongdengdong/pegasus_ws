@@ -1,1 +1,0 @@
-/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/rosidl_typesupport_introspection_cpp/pegasus_msgs/msg/detail/inspection_result__rosidl_typesupport_introspection_cpp.hpp

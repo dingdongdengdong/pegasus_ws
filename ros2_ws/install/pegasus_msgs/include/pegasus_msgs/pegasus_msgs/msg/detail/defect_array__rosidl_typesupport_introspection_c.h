@@ -1,1 +1,0 @@
-/workspaces/pegasus_ws/ros2_ws/build/pegasus_msgs/rosidl_typesupport_introspection_c/pegasus_msgs/msg/detail/defect_array__rosidl_typesupport_introspection_c.h

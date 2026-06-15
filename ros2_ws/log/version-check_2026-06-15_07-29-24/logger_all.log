@@ -1,9 +1,0 @@
-[0.092s] colcon DEBUG Command line arguments: ['/usr/bin/colcon', 'version-check']
-[0.092s] colcon DEBUG Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='version-check', verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x70898718d2a0>, verb_extension=<colcon_devtools.verb.version_check.VersionCheckVerb object at 0x70898718ca00>, main=<bound method VersionCheckVerb.main of <colcon_devtools.verb.version_check.VersionCheckVerb object at 0x70898718ca00>>)
-[2.851s] colcon ERROR colcon version-check: [Errno 32] Broken pipe
-Traceback (most recent call last):
-  File "/usr/lib/python3/dist-packages/colcon_core/command.py", line 593, in verb_main
-    rc = context.args.main(context=context)
-  File "/usr/lib/python3/dist-packages/colcon_devtools/verb/version_check.py", line 70, in main
-    print(
-BrokenPipeError: [Errno 32] Broken pipe

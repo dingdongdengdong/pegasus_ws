@@ -28,3 +28,6 @@ Thumbs.db
 dataset/synthetic/
 dataset/real/
 dataset/mixed_train/
+
+# Downloaded assets (large)
+assets/

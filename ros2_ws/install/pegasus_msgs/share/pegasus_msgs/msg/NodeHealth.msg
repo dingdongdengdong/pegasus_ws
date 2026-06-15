@@ -1,1 +1,0 @@
-/workspaces/pegasus_ws/ros2_ws/src/pegasus_msgs/msg/NodeHealth.msg
