@@ -13,7 +13,6 @@ from typing import Optional
 import cv2
 import numpy as np
 import rclpy
-from cv_bridge import CvBridge
 from pegasus_msgs.msg import DefectArray, DefectDetection, NodeHealth
 from rclpy.node import Node
 from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
@@ -330,8 +329,8 @@ class DefectInferenceNode(Node):
         # Get parameters
         self._load_parameters()
 
-        # Initialize components
-        self.bridge = CvBridge()
+        # Image conversion is handled with numpy directly so mock mode does not
+        # import cv_bridge in ROS2 Humble/Numpy 2.x setups.
         self.preprocessor = YOLOPreprocessor((self.input_width, self.input_height))
         self.postprocessor = YOLOPostprocessor(
             conf_threshold=self.conf_threshold,
@@ -339,6 +338,19 @@ class DefectInferenceNode(Node):
             max_detections=self.max_detections,
             class_names=self.classes,
         )
+
+        # Metrics
+        self.latencies = deque(maxlen=100)
+        self.frame_count = 0
+        self.detection_count = 0
+        self.error_count = 0
+        self.last_error_time = 0.0
+        self.start_time = time.time()
+        self.last_publish_time = 0
+        self.active_alerts = []
+
+        # Frame skipping
+        self.frame_skip_counter = 0
 
         # Load model
         self._load_model()
@@ -367,19 +379,10 @@ class DefectInferenceNode(Node):
         if self.publish_annotated_image:
             self.annotated_pub = self.create_publisher(Image, self.annotated_image_topic, 10)
 
-        # Metrics
-        self.latencies = deque(maxlen=100)
-        self.frame_count = 0
-        self.detection_count = 0
-        self.error_count = 0
-        self.last_error_time = 0
-        self.start_time = time.time()
-        self.last_publish_time = 0
-
-        # Frame skipping
-        self.frame_skip_counter = 0
+        self.health_timer = self.create_timer(1.0, self.publish_health)
 
         self.get_logger().info("DefectInferenceNode started")
+        self.get_logger().info(f"  Model type: {self.model_type}")
         self.get_logger().info(f"  Model: {self.model_path}")
         self.get_logger().info(f"  Input: {self.input_width}x{self.input_height}")
         self.get_logger().info(f"  Classes: {self.classes}")
@@ -416,30 +419,41 @@ class DefectInferenceNode(Node):
         self.get_logger().set_level(getattr(rclpy.logging.LoggingSeverity, log_level))
 
     def _load_model(self):
-        """Load TensorRT engine."""
+        """Load configured inference backend, falling back to mock on failure."""
         if self.model_type == "tensorrt":
             if not os.path.exists(self.model_path):
-                self.get_logger().error(f"Model not found: {self.model_path}")
-                raise FileNotFoundError(f"TensorRT engine not found: {self.model_path}")
+                self._switch_to_mock_mode(f"TensorRT engine not found: {self.model_path}")
+                return
 
-            self.engine = TRTEngine(self.model_path)
+            try:
+                self.engine = TRTEngine(self.model_path)
 
-            # Warmup
-            self.get_logger().info(f"Warming up model ({self.warmup_iterations} iterations)...")
-            dummy_input = np.random.randn(1, 3, self.input_height, self.input_width).astype(
-                np.float32
-            )
-            for _ in range(self.warmup_iterations):
-                _ = self.engine.infer(dummy_input)
-            self.get_logger().info("Model warmup complete")
+                # Warmup validates CUDA/TensorRT availability before subscriptions start.
+                self.get_logger().info(
+                    f"Warming up model ({self.warmup_iterations} iterations)..."
+                )
+                dummy_input = np.random.randn(1, 3, self.input_height, self.input_width).astype(
+                    np.float32
+                )
+                for _ in range(self.warmup_iterations):
+                    _ = self.engine.infer(dummy_input)
+                self.get_logger().info("Model warmup complete")
+            except Exception as exc:
+                self._switch_to_mock_mode(f"TensorRT model load failed: {exc}")
 
         elif self.model_type == "mock":
-            # Mock engine for testing - returns fake detections
             self.get_logger().info("Using mock model for testing")
             self.engine = None
 
         else:
             raise NotImplementedError(f"Model type {self.model_type} not implemented")
+
+    def _switch_to_mock_mode(self, reason: str):
+        """Enable deterministic mock detections after backend initialization failure."""
+        self.get_logger().warn(f"{reason}; switching to mock mode")
+        self.model_type = "mock"
+        self.engine = None
+        self.active_alerts.append(reason)
 
     def image_callback(self, msg: Image):
         """Process incoming camera image."""
@@ -460,10 +474,9 @@ class DefectInferenceNode(Node):
         t0 = time.perf_counter()
 
         try:
-            # Convert ROS image to OpenCV
-            cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding="bgr8")
+            cv_image = self._image_msg_to_numpy(msg)
 
-            if self.engine is not None:
+            if self.model_type != "mock" and self.engine is not None:
                 # Preprocess
                 input_tensor = self.preprocessor(cv_image)
 
@@ -473,25 +486,7 @@ class DefectInferenceNode(Node):
                 # Postprocess
                 detections = self.postprocessor(outputs, self.preprocessor)
             else:
-                # Mock mode: generate fake detections for testing
-                h, w = cv_image.shape[:2]
-                detections = [
-                    {
-                        "class_id": 0,
-                        "confidence": 0.85,
-                        "bbox": [100.0, 100.0, 200.0, 150.0],
-                        "class_name": "crack",
-                    },
-                    {
-                        "class_id": 1,
-                        "confidence": 0.72,
-                        "bbox": [300.0, 250.0, 400.0, 350.0],
-                        "class_name": "corrosion",
-                    },
-                ]
-                # Simulate inference delay
-                import time as _time
-                _time.sleep(0.01)
+                detections = self._mock_detections(cv_image)
 
             # Publish results
             self.publish_detections(detections, msg.header, cv_image.shape[:2])
@@ -507,14 +502,80 @@ class DefectInferenceNode(Node):
             self.frame_count += 1
             self.detection_count += len(detections)
 
-            # Publish health periodically
-            if self.frame_count % 30 == 0:
-                self.publish_health()
+            self.publish_health()
 
         except Exception as e:
             self.error_count += 1
             self.last_error_time = time.time()
             self.get_logger().error(f"Inference error: {e}")
+
+    def _image_msg_to_numpy(self, msg: Image) -> np.ndarray:
+        """Convert common ROS Image encodings to BGR numpy arrays without cv_bridge."""
+        encoding = msg.encoding.lower()
+        channels_by_encoding = {
+            "bgr8": 3,
+            "rgb8": 3,
+            "mono8": 1,
+            "8uc1": 1,
+            "8uc3": 3,
+        }
+        if encoding not in channels_by_encoding:
+            raise ValueError(f"Unsupported image encoding for numpy conversion: {msg.encoding}")
+
+        channels = channels_by_encoding[encoding]
+        expected_row_bytes = msg.width * channels
+        if msg.step < expected_row_bytes:
+            raise ValueError(
+                f"Image step {msg.step} is smaller than expected row size {expected_row_bytes}"
+            )
+
+        array = np.frombuffer(msg.data, dtype=np.uint8)
+        array = array.reshape((msg.height, msg.step))[:, :expected_row_bytes]
+
+        if channels == 1:
+            gray = array.reshape((msg.height, msg.width))
+            return cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+
+        image = array.reshape((msg.height, msg.width, channels))
+        if encoding == "rgb8":
+            return cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+        return image.copy()
+
+    def _numpy_to_image_msg(self, image: np.ndarray, header, encoding: str = "bgr8") -> Image:
+        """Convert a uint8 BGR numpy image to a ROS Image message without cv_bridge."""
+        msg = Image()
+        msg.header = header
+        msg.height = int(image.shape[0])
+        msg.width = int(image.shape[1])
+        msg.encoding = encoding
+        msg.is_bigendian = False
+        msg.step = int(image.shape[1] * image.shape[2])
+        msg.data = np.ascontiguousarray(image).tobytes()
+        return msg
+
+    def _mock_detections(self, image: np.ndarray) -> list[dict]:
+        """Generate deterministic synthetic detections directly from a numpy image."""
+        h, w = image.shape[:2]
+        boxes = [
+            (0, "crack", 0.85, 0.18, 0.20, 0.34, 0.34),
+            (1, "corrosion", 0.72, 0.52, 0.48, 0.70, 0.68),
+        ]
+        detections = []
+        for class_id, class_name, confidence, x1n, y1n, x2n, y2n in boxes:
+            detections.append(
+                {
+                    "class_id": class_id,
+                    "confidence": confidence,
+                    "bbox": [
+                        float(max(0, min(w - 1, round(x1n * w)))),
+                        float(max(0, min(h - 1, round(y1n * h)))),
+                        float(max(1, min(w, round(x2n * w)))),
+                        float(max(1, min(h, round(y2n * h)))),
+                    ],
+                    "class_name": class_name,
+                }
+            )
+        return detections
 
     def publish_detections(self, detections: list[dict], header, img_shape: tuple[int, int]):
         """Publish DefectArray message."""
@@ -643,22 +704,23 @@ class DefectInferenceNode(Node):
             cv2.rectangle(annotated, (x1, y1 - th - 4), (x1 + tw, y1), color, -1)
             cv2.putText(annotated, label, (x1, y1 - 2), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1)
 
-        annotated_msg = self.bridge.cv2_to_imgmsg(annotated, encoding="bgr8")
-        annotated_msg.header = header
+        annotated_msg = self._numpy_to_image_msg(annotated, header, encoding="bgr8")
         self.annotated_pub.publish(annotated_msg)
 
     def publish_health(self):
         """Publish node health metrics."""
         health = NodeHealth()
-        health.stamp = self.get_clock().now().to_msg()
+        health.header.stamp = self.get_clock().now().to_msg()
         health.node_name = "defect_inference"
         health.device_id = "jetson_orin_nano_super"
+        elapsed = time.time() - self.start_time
+        health.uptime_sec = float(elapsed)
 
         if self.latencies:
             health.fps = 1000.0 / (sum(self.latencies) / len(self.latencies))
             health.avg_latency_ms = sum(self.latencies) / len(self.latencies)
-            health.p95_latency_ms = np.percentile(self.latencies, 95)
-            health.p99_latency_ms = np.percentile(self.latencies, 99)
+            health.p95_latency_ms = float(np.percentile(self.latencies, 95))
+            health.p99_latency_ms = float(np.percentile(self.latencies, 99))
         else:
             health.fps = 0.0
             health.avg_latency_ms = 0.0
@@ -683,11 +745,10 @@ class DefectInferenceNode(Node):
         health.frames_processed = self.frame_count
         health.detections_published = self.detection_count
         health.errors_count = self.error_count
-        health.last_error_time = float(self.last_error_time)
+        health.last_error_time = int(self.last_error_time)
 
-        elapsed = time.time() - self.start_time
         health.status = "healthy" if self.error_count == 0 else "degraded"
-        health.active_alerts = []
+        health.active_alerts = self.active_alerts
 
         self.health_pub.publish(health)
 

@@ -7,7 +7,6 @@ Publishes synthetic camera images to /camera/image_raw for testing the AI pipeli
 import cv2
 import numpy as np
 import rclpy
-from cv_bridge import CvBridge
 from rclpy.node import Node
 from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 from sensor_msgs.msg import CameraInfo, Image
@@ -47,7 +46,6 @@ class MockCameraNode(Node):
         self.image_pub = self.create_publisher(Image, self.topic_name, sensor_qos)
         self.camera_info_pub = self.create_publisher(CameraInfo, self.camera_info_topic, sensor_qos)
 
-        self.bridge = CvBridge()
         self.frame_count = 0
 
         # Camera intrinsics (typical 90deg FOV)
@@ -80,9 +78,7 @@ class MockCameraNode(Node):
             image = self._generate_static_image()
 
         # Publish image
-        img_msg = self.bridge.cv2_to_imgmsg(image, encoding="bgr8")
-        img_msg.header.stamp = stamp
-        img_msg.header.frame_id = self.frame_id
+        img_msg = self._numpy_to_image_msg(image, stamp)
         self.image_pub.publish(img_msg)
 
         # Publish camera info
@@ -122,6 +118,19 @@ class MockCameraNode(Node):
         self.camera_info_pub.publish(cam_info)
 
         self.frame_count += 1
+
+    def _numpy_to_image_msg(self, image: np.ndarray, stamp) -> Image:
+        """Convert a BGR numpy image to a ROS Image without cv_bridge."""
+        msg = Image()
+        msg.header.stamp = stamp
+        msg.header.frame_id = self.frame_id
+        msg.height = int(image.shape[0])
+        msg.width = int(image.shape[1])
+        msg.encoding = "bgr8"
+        msg.is_bigendian = False
+        msg.step = int(image.shape[1] * image.shape[2])
+        msg.data = np.ascontiguousarray(image).tobytes()
+        return msg
 
     def _generate_static_image(self) -> np.ndarray:
         """Generate a static test pattern."""
