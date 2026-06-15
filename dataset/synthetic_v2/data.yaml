@@ -1,0 +1,8 @@
+path: /workspaces/pegasus_ws/dataset/synthetic_v2
+train: images
+val: images
+nc: 3
+names:
+  - crack
+  - corrosion
+  - paint_damage
