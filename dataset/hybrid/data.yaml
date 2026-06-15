@@ -1,0 +1,13 @@
+names:
+- crack
+- corrosion
+- paint_damage
+- crazing
+- inclusion
+- patches
+- pitted_surface
+- rolled_in_scale
+- scratches
+nc: 9
+train: dataset/hybrid/images
+val: dataset/hybrid/images
